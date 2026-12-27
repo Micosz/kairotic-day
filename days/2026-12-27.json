@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-27",
+  "lead": {
+    "category": "politics",
+    "title": "จีนขู่ตอบโต้ร่างกฎหมายคุมส่งออกชิปของสหรัฐฯ ที่ทรัมป์บอกว่าจะลงนาม",
+    "summary": "รอยเตอร์รายงานว่าปักกิ่งกำลังพิจารณาจำกัดหรือห้ามส่งออกแร่หายาก ถ้าเกิดขึ้นจริงอาจกระทบห่วงโซ่การผลิตชิปและหุ้นกลุ่มนี้ แม้สองฝ่ายเพิ่งต่อเวลาพักรบการค้าไปอีก 6 เดือน",
+    "source": "Taipei Times / Reuters",
+    "url": "https://taipeitimes.com/News/biz/archives/2026/12/26/2003870095"
+  },
+  "items": [
+    {
+      "category": "market",
+      "title": "หุ้นสหรัฐฯ ปิดบวกก่อนคริสต์มาส แต่กลุ่มชิปอ่อนตัว",
+      "summary": "วันที่ 24 ธ.ค. S&P 500 บวก 0.71% ปิดที่ 7,430.93 จุด Nasdaq บวก 0.63% ส่วนดัชนีหุ้นชิปลบ 0.90% โดย Micron และ AMD ลง แต่ Nvidia ยังบวก 0.72%",
+      "source": "Seoul Economic Daily",
+      "url": "https://en.sedaily.com/world/2026/12/25/wall-street-rallies-on-santa-hopes-but-chip-stocks-slip"
+    },
+    {
+      "category": "tech",
+      "title": "พบช่องทางลับใน Anacron กระทบ Debian รุ่นทดสอบ, Ubuntu 26.10 และ Kali",
+      "summary": "ผู้ใช้ที่มีสิทธิ์จำกัดอาจยกระดับเป็น root ได้ รุ่นที่โดนคือ 2.3-46 ถึง 2.3-53 ส่วน Debian 13 ไม่กระทบ ใครใช้ลินุกซ์กลุ่มนี้ควรอัปเดตและตรวจเครื่อง",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux",
+      "task": { "title": "เช็กรุ่น Anacron ในเครื่องที่ใช้ลินุกซ์", "eventType": "task" }
+    },
+    {
+      "category": "tech",
+      "title": "ปีนี้มีนักวิจัยและวิศวกรอย่างน้อย 16 คนออกจากแล็บ AI ชั้นนำ",
+      "summary": "TechCrunch นับตั้งแต่เดือน ก.พ. มีทั้งคนที่ลาออกและถูกให้ออก หลายคนเตือนว่า AI พัฒนาเร็วเกินกว่าจะควบคุมได้",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
+    },
+    {
+      "category": "event",
+      "title": "AiPASS 3.0 Hackathon สาย Developer ร่วมกับ NVIDIA ชิงเงินรวม 180,000 บาท",
+      "summary": "อายุ 15 ปีขึ้นไป สมัครเดี่ยวหรือทีม ต้องลงเรียน Developer Route ช่วง 4–31 ม.ค. ก่อน แล้วส่งผลงานรอบคัดเลือกภายใน 9 เม.ย. 2570",
+      "source": "AiPASS",
+      "url": "https://aipass.go.th/api-key",
+      "task": { "title": "ลงเรียน Developer Route ของ AiPASS Hackathon", "dueDate": "2027-01-31", "eventType": "activity" }
+    },
+    {
+      "category": "event",
+      "title": "Mahidol x Harvard Hackathon 2027 เปิดรับทุกสาขา สมัครฟรี",
+      "summary": "แข่งที่มหิดล 9–10 เม.ย. 2570 เดี่ยวหรือทีม 3–5 คน เงินรางวัลรวม 200,000 บาท ปิดรับ 15 ก.พ. ข้อมูลจากเว็บรวมงานแข่ง ยังไม่ได้ยืนยันกับผู้จัด",
+      "source": "Hackza",
+      "url": "https://www.hackza.org/hackathons/mahidol-x-harvard-hackathon-2027-tssth",
+      "task": { "title": "สมัคร Mahidol x Harvard Hackathon", "dueDate": "2027-02-15", "eventType": "activity" }
+    }
+  ],
+  "watch": "ทรัมป์จะลงนามร่างกฎหมายคุมส่งออกชิปเมื่อไร และจีนจะตอบโต้ด้วยแร่หายากหรือไม่"
+}
