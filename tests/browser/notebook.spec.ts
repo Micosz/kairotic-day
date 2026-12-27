@@ -7,6 +7,7 @@ test.beforeEach(async ({ page, context, baseURL }) => {
   await page.addInitScript(() => localStorage.setItem("taskflow.locale", "th"));
   await page.clock.setFixedTime(new Date("2026-11-21T23:55:00+07:00"));
   await page.goto("/");
+  await page.getByRole("navigation", { name: "เมนูนำทางบนเดสก์ท็อป" }).getByRole("button", { name: "ภาพรวม" }).click();
 });
 
 function savedTasks(page: Page) {

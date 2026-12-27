@@ -25,6 +25,8 @@ export interface SidebarProps {
   activeView: TaskView;
   calendarActive: boolean;
   onCalendar: () => void;
+  todayActive: boolean;
+  onToday: () => void;
   projectActive: boolean;
   onProjects: () => void;
   todoActive: boolean;
@@ -49,6 +51,8 @@ export function Sidebar({
   activeView,
   calendarActive,
   onCalendar,
+  todayActive,
+  onToday,
   projectActive,
   onProjects,
   todoActive,
@@ -67,7 +71,7 @@ export function Sidebar({
   className = "",
 }: SidebarProps) {
   const reduceMotion = useReducedMotion();
-  const taskSection = !todoActive && !projectActive && !calendarActive;
+  const taskSection = !todayActive && !todoActive && !projectActive && !calendarActive;
 
   return (
     <aside className={`editorial-topbar ${className}`}>
@@ -81,6 +85,7 @@ export function Sidebar({
       </button>
 
       <nav aria-label={messages.accessibility.desktopNavigation} className="editorial-topbar__nav">
+        <button type="button" className="editorial-nav-link" data-active={todayActive || undefined} aria-current={todayActive ? "page" : undefined} onClick={onToday}>{messages.todayPage.title}</button>
         <button type="button" className="editorial-nav-link" data-active={taskSection && activeView === "active" || undefined} aria-current={taskSection && activeView === "active" ? "page" : undefined} onClick={() => onViewChange("active")}>{messages.navigation.active}</button>
         <button type="button" className="editorial-nav-link" data-active={calendarActive || undefined} aria-current={calendarActive ? "page" : undefined} onClick={onCalendar}>{messages.notebook.calendar}</button>
         <button type="button" className="editorial-nav-link" data-active={projectActive || undefined} aria-current={projectActive ? "page" : undefined} onClick={onProjects}>{locale === "th" ? "โปรเจกต์" : "Projects"}</button>
@@ -109,7 +114,7 @@ export function Sidebar({
         <button type="button" className="editorial-nav-link" data-active={todoActive || undefined} aria-current={todoActive ? "page" : undefined} onClick={onTodo}>{messages.todo.title}</button>
       </nav>
 
-      <label className="editorial-search editorial-topbar__search" hidden={projectActive || todoActive}>
+      <label className="editorial-search editorial-topbar__search" hidden={todayActive || projectActive || todoActive}>
         <span className="sr-only">{messages.header.searchLabel}</span>
         <Search aria-hidden="true" size={18} strokeWidth={1.45} />
         <input

@@ -152,7 +152,12 @@ export function TaskDetailDialog({
                   </h3>
                 </div>
                 <p className="mt-3 whitespace-pre-wrap break-words rounded-2xl border border-white/[0.07] bg-[#080a18]/45 p-4 text-sm leading-7 text-[#b7bbcf] sm:p-5">
-                  {task.description || messages.details.noDescription}
+                  {task.description
+                    // A capture group keeps the links in the split result, at the odd positions.
+                    ? task.description.split(/(https?:\/\/\S+)/).map((part, index) => index % 2
+                      ? <a key={index} href={part} target="_blank" rel="noopener noreferrer" className="break-all underline underline-offset-4">{part}</a>
+                      : part)
+                    : messages.details.noDescription}
                 </p>
               </section>
 
