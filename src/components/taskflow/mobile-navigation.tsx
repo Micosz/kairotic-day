@@ -1,31 +1,28 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import { CheckCircle2, ListTodo, Plus, Network } from "lucide-react";
+import { LayoutList, ListTodo, Plus, Network, Sun } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
 import { formatNumber, type Locale, type TranslationMessages } from "@/i18n";
 import type { TaskView } from "@/types/task";
 
 interface MobileNavigationItem {
-  view: Extract<TaskView, "active" | "today" | "upcoming" | "completed">;
+  view: TaskView;
   label: keyof TranslationMessages["navigation"];
   icon: LucideIcon;
 }
 
-const leadingItems: readonly MobileNavigationItem[] = [
-  { view: "active", label: "active", icon: ListTodo },
-];
-
-const trailingItems: readonly MobileNavigationItem[] = [
-  { view: "completed", label: "completed", icon: CheckCircle2 },
-];
+// Completed tasks stay one tap away, in the tabs at the top of the overview.
+const overviewItem: MobileNavigationItem = { view: "active", label: "active", icon: LayoutList };
 
 export interface MobileNavigationProps {
   messages: TranslationMessages;
   locale: Locale;
   activeView: TaskView;
   calendarActive: boolean;
+  todayActive: boolean;
+  onToday: () => void;
   projectActive: boolean;
   onProjects: () => void;
   todoActive: boolean;
@@ -41,6 +38,8 @@ export function MobileNavigation({
   locale,
   activeView,
   calendarActive,
+  todayActive,
+  onToday,
   projectActive,
   onProjects,
   todoActive,
@@ -53,7 +52,7 @@ export function MobileNavigation({
   const shouldReduceMotion = useReducedMotion();
 
   const renderItem = ({ view, label, icon: Icon }: MobileNavigationItem) => {
-    const selected = !todoActive && !projectActive && !calendarActive && activeView === view;
+    const selected = !todayActive && !todoActive && !projectActive && !calendarActive && activeView === view;
 
     return (
       <motion.button
@@ -97,8 +96,8 @@ export function MobileNavigation({
       className={`mobile-navigation fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.09] bg-[#090b0a]/94 px-[max(0.5rem,env(safe-area-inset-left))] pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-18px_55px_rgba(0,0,0,0.5)] backdrop-blur-2xl lg:hidden ${className}`}
     >
       <div className="mx-auto grid max-w-xl grid-cols-5 items-end gap-0.5">
-        {leadingItems.map(renderItem)}
-        <button type="button" onClick={onProjects} aria-current={projectActive ? "page" : undefined} className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl text-[0.62rem] ${projectActive ? "text-[#b7c3ac] bg-white/5" : "text-[#b4bdb0]"}`}><Network size={20} aria-hidden="true" />{locale === "th" ? "โปรเจกต์" : "Projects"}</button>
+        <button type="button" onClick={onToday} aria-current={todayActive ? "page" : undefined} className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl text-[0.62rem] ${todayActive ? "text-[#b7c3ac] bg-white/5" : "text-[#b4bdb0]"}`}><Sun size={20} aria-hidden="true" />{messages.todayPage.title}</button>
+        {renderItem(overviewItem)}
 
         <div className="relative flex min-h-14 items-center justify-center">
           <motion.button
@@ -116,7 +115,7 @@ export function MobileNavigation({
           </span>
         </div>
 
-        {trailingItems.map(renderItem)}
+        <button type="button" onClick={onProjects} aria-current={projectActive ? "page" : undefined} className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl text-[0.62rem] ${projectActive ? "text-[#b7c3ac] bg-white/5" : "text-[#b4bdb0]"}`}><Network size={20} aria-hidden="true" />{locale === "th" ? "โปรเจกต์" : "Projects"}</button>
         <button type="button" onClick={onTodo} aria-current={todoActive ? "page" : undefined} className={`flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl text-[0.62rem] ${todoActive ? "text-[#b7c3ac] bg-white/5" : "text-[#b4bdb0]"}`}><ListTodo size={20} aria-hidden="true" />{messages.todo.title}</button>
       </div>
     </nav>

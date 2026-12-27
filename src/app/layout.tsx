@@ -5,6 +5,7 @@ import { translations } from "@/i18n/translations";
 
 import "./globals.css";
 import "./notebook.css";
+import "./today.css";
 
 const defaultMessages = translations.en;
 

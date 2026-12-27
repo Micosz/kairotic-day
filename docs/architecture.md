@@ -4,9 +4,9 @@ The interactive UI depends on small task, course and Todo repository contracts r
 
 ```text
 src/
-  app/                   Routes, metadata, global styles and manifest
+  app/                   Routes, news API, metadata, global styles and manifest
   components/taskflow/   Task dashboard, Todo, navigation and dialogs
-  features/              Auth, tasks, courses and Todo state
+  features/              Auth, tasks, courses, news and Todo state
   data/                  Repository contracts, storage adapters and migrations
   i18n/                  Typed English/Thai translations
   lib/                   Date helpers and typed Supabase browser client
@@ -43,6 +43,32 @@ Saved Courses are reusable presets, while `tasks.category` remains the authorita
 Every interface string is centralized and shape-checked in `src/i18n/translations.ts`. Users can switch between English and Thai from the header or Settings; the choice is stored under `taskflow.locale`, and the document language updates for assistive technology. English is the default. User-authored task content is preserved as entered rather than translated.
 
 The preference boundary is intentionally local today and can later be backed by a user profile without changing the translation catalog.
+
+## Today page
+
+**Today** is the first page that opens. It pairs the morning news with tasks that are overdue
+or due within seven days, plus the same quick entry as the overview. On a phone the news comes
+first; on a morning without news the tasks do.
+
+News is read, never written, by the app. The `news` branch holds plain JSON:
+
+```text
+index.json              { "days": [{ "date": "2026-12-27", "count": 9 }] }
+days/2026-12-27.json    { "date", "lead": story, "items": [story], "watch": "one line" }
+story                   { "category": "market | tech | politics | event", "title", "summary",
+                          "source", "url", "image"?, "task"?: { "title", "dueDate"?, "eventType"? } }
+```
+
+That branch is public, so nothing personal belongs in it. `TASKFLOW_NEWS_URL` points the server
+at another copy, for example a local folder during development.
+
+`GET /api/news` lists the mornings and `GET /api/news/<date>` returns one. For a story without an
+`image`, the server reads the preview picture that the source page publishes for link sharing.
+Browsers load it straight from the source; when there is none, the topic's drawing is shown.
+
+**Make it a task** opens the task form with the title, closing date, summary and source link
+filled in. The link in the saved task is also what marks the story as added, so the mark follows
+the account to other devices and goes away if the task is deleted. There is no new table.
 
 ## Undated Todo
 

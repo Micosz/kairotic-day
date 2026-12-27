@@ -46,7 +46,7 @@ html[data-theme="dark"] { color-scheme: dark; }
 .editorial-nav-link::after { content: none; }
 .editorial-nav-link:hover, .editorial-icon-button:hover { color: var(--ink); background: var(--wash); }
 .editorial-nav-link[data-active], .mobile-calendar-tab[aria-current="page"] { background: var(--olive); color: var(--olive-ink); }
-.editorial-topbar__actions { gap: .5rem; }
+.editorial-topbar__actions { gap: .5rem; margin-left: auto; }
 .editorial-search, .editorial-search input { color: var(--ink); }
 .editorial-search { border-color: var(--rule); }
 .editorial-search input::placeholder, .editorial-search button, .editorial-account-button { color: var(--quiet-ink); }

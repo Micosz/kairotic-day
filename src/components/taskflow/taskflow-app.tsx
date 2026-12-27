@@ -52,8 +52,12 @@ import { TaskList } from "./task-list";
 import { TaskCalendar } from "./task-calendar";
 import { Toast, type ToastMessage } from "./toast";
 import { TodoPanel } from "./todo-panel";
+import { TodayPanel } from "./today-panel";
+import { newsTaskDraft } from "@/features/news/news-task";
 import { ProjectPanel } from "./project-panel";
 import { getProjects } from "@/features/projects/project-selectors";
+import { toDateKey } from "@/lib/date";
+import type { NewsItem } from "@/types/news";
 import { ViewSwitcher } from "./view-switcher";
 
 export function TaskFlowApp() {
@@ -83,11 +87,12 @@ export function TaskFlowApp() {
   const [uiScopeKey, setUiScopeKey] = useState(repositorySelection.scopeKey);
   const [selectedView, setSelectedView] = useState<TaskView>(DEFAULT_TASK_VIEW);
   const [selectedSearchQuery, setSelectedSearchQuery] = useState("");
-  const [section, setSection] = useState<"tasks" | "todo" | "projects" | "calendar">("tasks");
+  const [section, setSection] = useState<"today" | "tasks" | "todo" | "projects" | "calendar">("today");
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [defaultCategory, setDefaultCategory] = useState("");
   const [theme, setTheme] = useState<"paper" | "dark">("paper");
   const [formDraft, setFormDraft] = useState<QuickEntryDraft | null>(null);
+  const [draftFromNews, setDraftFromNews] = useState(false);
   const [quickRevision, setQuickRevision] = useState(0);
   const quickInputRef = useRef<HTMLInputElement>(null);
   const focusQuickEntry = useCallback(() => quickInputRef.current?.focus(), []);
@@ -236,6 +241,21 @@ export function TaskFlowApp() {
     setFormOpen(true);
   }, [activateUiScope]);
 
+  const openReview = (draft: QuickEntryDraft, fromNews = false) => {
+    openCreate();
+    setFormDraft(draft);
+    setDraftFromNews(fromNews);
+  };
+
+  const openFromNews = (item: NewsItem) =>
+    openReview(newsTaskDraft(item, messages.todayPage.defaultCategory, toDateKey(referenceDate)), true);
+
+  const openToday = () => {
+    activateUiScope();
+    setSection("today");
+    window.scrollTo({ top: 0 });
+  };
+
   const openProjectCreate = (category?: string) => {
     openCreate();
     const project = projects.find((item) => item.id === selectedProjectId) ?? projects[0];
@@ -338,7 +358,7 @@ export function TaskFlowApp() {
         showToast(messages.toast.updated, messages.toast.updatedDescription);
       } else {
         await createAndNotify(input);
-        if (formDraft) setQuickRevision((revision) => revision + 1);
+        if (formDraft && !draftFromNews) setQuickRevision((revision) => revision + 1);
       }
       setFormOpen(false);
       setEditingTask(null);
@@ -491,6 +511,10 @@ export function TaskFlowApp() {
     auth.status === "signed_in" &&
     migrationOffer.userId === auth.user?.id;
 
+  const quickEntry = now && <QuickEntry key={repositorySelection.scopeKey + "-" + quickRevision}
+    inputRef={quickInputRef} categories={categories} now={now} locale={locale} messages={messages}
+    onReview={openReview} onSave={createAndNotify} />;
+
   return (
     <div className="app-canvas" data-theme={theme}>
       <a
@@ -506,6 +530,8 @@ export function TaskFlowApp() {
           activeView={view}
           calendarActive={calendarOnly}
           onCalendar={openCalendar}
+          todayActive={section === "today"}
+          onToday={openToday}
           projectActive={section === "projects"}
           onProjects={() => { activateUiScope(); setSection("projects"); }}
           todoActive={section === "todo"}
@@ -533,7 +559,14 @@ export function TaskFlowApp() {
           tabIndex={-1}
           className="app-main min-w-0 pb-28 pt-5 sm:pt-7 lg:pb-0 lg:pt-0"
         >
-          {section === "projects" ? <ProjectPanel key={repositorySelection.scopeKey}
+          {section === "today" ? (now ? <TodayPanel key={repositorySelection.scopeKey}
+            tasks={taskManager.tasks} tasksStatus={auth.isInitialized ? taskManager.status : "loading"} now={now}
+            locale={locale} messages={messages} busyTaskId={busyTaskId} quickEntry={quickEntry}
+            onConvert={openFromNews} onOpen={openDetail} onToggle={handleToggle}
+            onAllTasks={() => handleViewChange("active")} onRetryTasks={() => void taskManager.loadTasks()}
+            onLocaleChange={handleLocaleChange} onSettings={() => setSettingsOpen(true)}
+          /> : <LoadingSkeleton className="mt-6 lg:mt-0" messages={messages} />)
+          : section === "projects" ? <ProjectPanel key={repositorySelection.scopeKey}
             courses={courseManager.courses} tasks={taskManager.tasks} now={referenceDate} locale={locale} messages={messages}
             status={taskManager.status} courseStatus={courseManager.status} selectedId={scopeIsCurrent ? selectedProjectId : null}
             onSelect={(id) => { activateUiScope(); setSelectedProjectId(id); }} onCreate={courseManager.createCourse}
@@ -605,11 +638,7 @@ export function TaskFlowApp() {
                       onManage={() => { activateUiScope(); setCourseManagerReturnToForm(false); setCourseManagerOpen(true); }} />}
                     <FocusHero task={focusTask} now={now} locale={locale} messages={messages}
                       busy={focusTask?.id === busyTaskId} onOpen={openDetail} onToggle={handleToggle} />
-                    {view === "active" && <QuickEntry key={repositorySelection.scopeKey + "-" + quickRevision}
-                      inputRef={quickInputRef}
-                      categories={categories} now={now} locale={locale} messages={messages}
-                      onReview={(draft) => { openCreate(); setFormDraft(draft); }}
-                      onSave={createAndNotify} />}
+                    {view === "active" && quickEntry}
                   </div>
                 </Activity>}
 
@@ -652,6 +681,8 @@ export function TaskFlowApp() {
         locale={locale}
         activeView={view}
         calendarActive={calendarOnly}
+        todayActive={section === "today"}
+        onToday={openToday}
         projectActive={section === "projects"}
         onProjects={() => { activateUiScope(); setSection("projects"); }}
         todoActive={section === "todo"}
@@ -667,7 +698,7 @@ export function TaskFlowApp() {
         task={scopeIsCurrent ? editingTask : null}
         defaultCategory={defaultCategory}
         draft={scopeIsCurrent && !editingTask ? formDraft : null}
-        focusFallback={scopeIsCurrent && formDraft ? focusQuickEntry : undefined}
+        focusFallback={scopeIsCurrent && formDraft && !draftFromNews ? focusQuickEntry : undefined}
         courses={courseManager.courses}
         courseStatus={courseManager.status}
         messages={messages}
