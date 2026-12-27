@@ -7,7 +7,7 @@ const briefs: Record<string, unknown> = {
   "2026-12-27": {
     date: "2026-12-27", watch: "รอตัวเลขเงินเฟ้อ",
     lead: story(1, "event", { title: "เปิดรับ Hackathon", task: { title: "สมัคร Hackathon", dueDate: "2027-01-03", eventType: "activity" } }),
-    items: [story(2, "market"), story(3, "tech"), story(4, "tech")],
+    items: [story(2, "market"), story(3, "tech"), story(4, "tech"), story(5, "tech"), story(6, "tech"), story(7, "tech"), story(8, "tech"), story(10, "tech")],
   },
   "2026-12-24": { date: "2026-12-24", lead: story(9, "politics", { title: "ข่าววันก่อน" }), items: [] },
 };
@@ -41,12 +41,14 @@ test("a story becomes a task with its closing date and stays marked after reload
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
 });
 
-test("topics filter the short stories and past mornings can be read", async ({ page }) => {
+test("envelopes open their own stories and past mornings can be read", async ({ page }) => {
   await open(page, ["2026-12-27", "2026-12-24"]);
   const briefsList = page.locator(".today-briefs > li");
-  await expect(briefsList).toHaveCount(3);
-  await page.getByRole("button", { name: "สายงานเทค (2)" }).click();
-  await expect(briefsList).toHaveCount(2);
+  await expect(briefsList).toHaveCount(1);
+  await page.getByRole("button", { name: "สายงานเทค 7" }).click();
+  await expect(briefsList).toHaveCount(6);
+  await page.getByRole("button", { name: "อ่านอีก 1 เรื่องในซองนี้" }).click();
+  await expect(briefsList).toHaveCount(7);
   await page.getByRole("group", { name: "เลือกวันของข่าว" }).getByRole("button", { name: /24 ธ.ค./ }).click();
   await expect(page.getByRole("heading", { name: "ข่าววันก่อน" })).toBeVisible();
 });
