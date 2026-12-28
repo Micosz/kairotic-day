@@ -52,12 +52,13 @@ export function useNews(todayKey: string) {
       .then((value) => {
         const parsed = parseNewsBrief(value);
         if (!parsed) throw new Error("Unreadable news");
-        briefs.set(briefKey, parsed);
+        // The list can be a minute ahead of the stories, so a short answer is not kept for good.
+        if (parsed.items.length + 1 >= count) briefs.set(briefKey, parsed);
         setBrief({ key: briefKey, state: { status: "ready", value: parsed } });
       })
       .catch(() => { if (!controller.signal.aborted) setBrief({ key: briefKey, state: { status: "error" } }); });
     return () => controller.abort();
-  }, [attempt, available, briefKey, selectedDate]);
+  }, [attempt, available, briefKey, count, selectedDate]);
 
   const retry = useCallback(() => {
     setDays((current) => (current.status === "error" ? { status: "loading" } : current));

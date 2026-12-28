@@ -1,11 +1,11 @@
-import { getNewsDays } from "@/features/news/news-server";
+import { getNewsDays, NEWS_CACHE_CONTROL } from "@/features/news/news-server";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
     return Response.json({ days: await getNewsDays() }, {
-      headers: { "cache-control": "public, s-maxage=300, stale-while-revalidate=3600" },
+      headers: { "cache-control": NEWS_CACHE_CONTROL },
     });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 502 });
