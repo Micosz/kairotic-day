@@ -8,15 +8,15 @@
 .today-page [data-category="event"], .today-page[data-category="event"] { --envelope: #e3cf92; --envelope-flap: #d8c280; --envelope-inside: #ab9353; --seal: #9a6a14; --news-tint: #f3ebcf; --news-color: var(--news-event); }
 [data-theme="dark"] .today-page { --sheet: #1c221c; --rule: #414a3f; }
 [data-theme="dark"] :is(.today-page [data-category], .today-page[data-category]) { --news-tint: color-mix(in srgb, var(--news-color) 12%, var(--sheet)); }
-.app-canvas:has(.today-page) { --desk: #e9dec9; background: var(--desk); }
+.app-canvas:has(.today-page) { --desk: #e9dec9; position: relative; background: var(--desk); }
 .app-canvas[data-theme="dark"]:has(.today-page) { --desk: #0e100d; }
 .news-lead, .lecture-sheet.today-tasks, .today-watch, .today-state { box-shadow: 0 1px 2px rgb(70 50 20 / .18), 0 14px 26px -14px rgb(70 50 20 / .42); }
 .today-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.4rem; margin-top: .9rem; }
 .today-grid[data-tasks-first] .today-tasks { order: -1; }
 .today-news { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; min-width: 0; color: var(--ink); }
-.today-news__header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 1.5rem; min-width: 0; }
-.today-news__header time { display: block; color: var(--quiet-ink); font-size: .92rem; font-weight: 500; line-height: 1.6; }
-.today-news__header h1 { font-size: clamp(1.8rem, 2.6vw, 2.25rem); font-weight: 700; line-height: 1.4; letter-spacing: -.02em; margin-top: .2rem; }
+.today-news__header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 1.5rem; min-width: 0; min-height: var(--sky-room); padding-bottom: .6rem; color: var(--sky-ink); }
+.today-news__header time { display: block; font-size: 1rem; font-weight: 500; line-height: 1.6; }
+.today-news__header h1 { font-size: clamp(2.4rem, 6.2vw, 5.4rem); font-weight: 700; line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; }
 .today-jump {
   display: inline-flex; align-items: center; min-height: 44px; border-radius: 8px; padding: .4rem .9rem;
   color: var(--warm-ink); background: var(--warm-wash); font-size: .88rem; font-weight: 700; white-space: nowrap;
@@ -27,9 +27,6 @@
 }
 .today-button:hover, .today-link:hover, .news-convert:hover { background: var(--wash); }
 .today-link { min-height: 44px; flex: none; border-radius: 5px; padding: .3rem .5rem; color: var(--olive); font-size: .88rem; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
-
-/* The same ink stroke that marks the next task on the overview. */
-.today-news__header h1 span { box-decoration-break: clone; -webkit-box-decoration-break: clone; margin-left: -.25em; padding: .1em .45em .16em .25em; background: var(--ink-stroke) center / 100% 100% no-repeat; }
 
 /* Stories */
 .news-picture { display: grid; overflow: hidden; place-items: center; border-radius: 8px; color: var(--news-color); background: color-mix(in srgb, var(--news-color) 18%, var(--sheet)); }
@@ -71,10 +68,16 @@
 .news-brief .news-picture img { height: auto; max-height: 13rem; aspect-ratio: auto 1.91; border-radius: 8px; object-fit: contain; }
 .news-brief .news-story__actions { grid-area: actions; }
 
+/* A blank letter as tall as the top story holds its place, so nothing jumps when the words arrive. */
+.today-loading { display: grid; align-content: start; gap: 1.1rem; min-height: 36rem; border-radius: 4px; padding: 2.4rem 1.4rem; background: repeating-linear-gradient(-45deg, var(--airmail-red) 0 13px, transparent 13px 21px, var(--airmail-blue) 21px 34px, transparent 34px 42px) 0 0 / 100% 9px no-repeat var(--sheet); }
+.today-loading i { height: .85rem; border-radius: 4px; background: var(--rule); opacity: .55; }
+.today-loading i:first-of-type { width: 62%; height: 1.9rem; }
+.today-loading i:last-of-type { width: 40%; }
+
 /* Envelopes: the topic on the flap, wax over its point, and the first headline written on the front. */
 .today-mail { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
-.news-envelope { display: block; width: 100%; border-radius: 8px; text-align: left; transition: transform 200ms ease; }
-.news-envelope:hover, .news-envelope:focus-visible { transform: translateY(-6px); }
+.news-envelope { display: block; width: 100%; border-radius: 8px; text-align: left; transition: transform 260ms cubic-bezier(.22,.8,.3,1); }
+.news-envelope:hover, .news-envelope:focus-visible { transform: perspective(900px) translate3d(0, -8px, 24px) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg)); }
 .news-envelope:nth-child(1) .envelope { rotate: -1.1deg; }
 .news-envelope:nth-child(2) .envelope { rotate: .8deg; }
 .news-envelope:nth-child(3) .envelope { rotate: -.6deg; }
@@ -168,6 +171,7 @@
   .today-news > * { grid-column: 1 / -1; }
   .today-news > :nth-child(2) { grid-area: 2 / 1; }
   .lecture-sheet.today-tasks { position: relative; top: auto; grid-area: 2 / 2; }
+  .today-loading { min-height: 25rem; }
   .today-jump { display: none; }
   .news-lead > figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
   .news-lead .news-picture { aspect-ratio: auto; height: 100%; min-height: 19rem; }
@@ -175,4 +179,59 @@
 @media (min-width: 1200px) {
   .today-mail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.1rem, 2vw, 2rem); }
 }
-@media (prefers-reduced-motion: reduce) { .today-loading i { animation: none; } .news-envelope { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .today-loading i { animation: none; } .news-envelope { transition: none; } .news-envelope:is(:hover, :focus-visible) { transform: translateY(-6px); } }
+
+/* The sky over the desk. Drawn in CSS and SVG so it is there with the first paint; letter-flock.ts adds the 3D letters. */
+.today-page {
+  --sky-room: clamp(11.5rem, 30vh, 20rem);
+  --sky-top: #a9cfe2; --sky-mid: #f6dcc0; --sky-low: #fbc79c; --sky-ink: #232d2d; --sun: #f0835c; --cloud: #fffaf0;
+  --land-far: #efbd9c; --land-city: #cc8474; --land-near: #8f9a72; --flock-haze: .97 .82 .68; --flock-light: 1;
+}
+.today-page:has([data-sky="day"]) { --sky-top: #86bfe0; --sky-mid: #c4e1ec; --sky-low: #eef0dc; --sun: #f7c348; --land-far: #a9cbc6; --land-city: #7ba6b0; --land-near: #86a271; --flock-haze: .8 .9 .93; }
+.today-page:has([data-sky="evening"]) { --sky-top: #a79fce; --sky-mid: #f0a58e; --sky-low: #fbc984; --sun: #e4593f; --cloud: #f9d3c0; --land-far: #cf8488; --land-city: #b5748a; --land-near: #6d6a63; --flock-haze: .94 .68 .58; }
+.today-page:has([data-sky="night"]), [data-theme="dark"] .today-page {
+  --sky-top: #0d1629; --sky-mid: #1d2f52; --sky-low: #45557f; --sky-ink: #f6f1e4; --sun: #f3e7c4; --cloud: #34466d;
+  --land-far: #2d3d62; --land-city: #1e2b4a; --land-near: #18243a; --flock-haze: .14 .2 .35; --flock-light: .9;
+}
+[data-theme="dark"] .today-page { --flock-light: .78; }
+.today-sky { position: absolute; inset: 0 0 auto; z-index: 0; overflow: hidden; height: calc(var(--sky-room) + 9.5rem); background: linear-gradient(var(--sky-top), var(--sky-mid) 58%, var(--sky-low)); pointer-events: none; contain: strict; }
+.today-flock { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.today-page > .safe-top, .today-grid { position: relative; z-index: 1; }
+.today-page > .safe-top { --ink: var(--sky-ink); --quiet-ink: var(--sky-ink); --rule: color-mix(in srgb, var(--sky-ink) 35%, transparent); }
+/* Cut paper: a disc on two paler rings. The letters measure themselves against it. */
+.today-sky__sun { position: absolute; top: calc(4.25rem + var(--sky-room) * .5); left: 71%; width: clamp(6rem, 11vw, 10rem); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: var(--sun); box-shadow: 0 0 0 1.6rem color-mix(in srgb, var(--sun) 26%, transparent), 0 0 0 3.6rem color-mix(in srgb, var(--sun) 13%, transparent); }
+.today-sky__letters { position: absolute; inset: 50% auto auto 50%; width: 400%; translate: -50% -50%; overflow: visible; transition: opacity 500ms; }
+[data-flying] .today-sky__letters { opacity: 0; }
+.today-sky__cloud { position: absolute; top: 24%; left: 40%; width: clamp(7rem, 13vw, 12rem); fill: var(--cloud); opacity: .85; filter: drop-shadow(0 5px 4px rgb(60 40 30 / .12)); }
+.today-sky__cloud + .today-sky__cloud { top: 16%; left: 88%; width: clamp(8rem, 16vw, 15rem); }
+.today-sky__stars { position: absolute; inset: 0 0 35%; display: none; background: radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 137px 113px, radial-gradient(circle, #fff9 0 .8px, transparent 1.4px) 41px 63px / 89px 97px; opacity: .7; }
+[data-sky="night"] .today-sky__stars, [data-theme="dark"] .today-sky__stars { display: block; }
+.today-sky__land { position: absolute; inset: auto 0 0; width: 100%; height: clamp(12rem, 18vw, 19rem); fill: var(--land-far); filter: drop-shadow(0 -3px 3px rgb(60 40 30 / .14)); }
+.today-sky__land[data-depth="city"] { fill: var(--land-city); }
+.today-sky__land[data-depth="near"] { fill: var(--land-near); }
+.today-sky__land[data-depth="desk"] { fill: var(--desk); bottom: -1px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .today-sky__cloud { animation: cloud-drift 46s ease-in-out infinite alternate; }
+  .today-sky__cloud + .today-sky__cloud { animation-duration: 64s; animation-direction: alternate-reverse; }
+  .news-lead { animation: paper-land 900ms cubic-bezier(.2,.9,.25,1) both; }
+  /* Scrolling pulls the layers apart and stands the envelopes up from the desk. */
+  @supports (animation-timeline: view()) {
+    .today-sky__sun { animation: sky-lag linear both; animation-timeline: scroll(root); animation-range: 0 32rem; --lag: 11rem; }
+    .today-sky__land { animation: sky-lag linear both; animation-timeline: scroll(root); animation-range: 0 32rem; --lag: 7rem; }
+    .today-sky__land[data-depth="city"] { --lag: 4.5rem; }
+    .today-sky__land[data-depth="near"] { --lag: 2rem; }
+    .today-sky__land[data-depth="desk"] { animation: none; }
+    .today-mail { perspective: 1200px; }
+    .news-envelope { animation: envelope-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; transform-origin: 50% 100%; }
+  }
+}
+@keyframes cloud-drift { to { transform: translateX(9vw); } }
+@keyframes sky-lag { to { transform: translateY(var(--lag)); } }
+@keyframes paper-land { from { translate: 0 2.5rem; rotate: -2.4deg; } }
+@keyframes envelope-rise { from { translate: 0 3rem; rotate: x -58deg; } }
+@media (max-width: 1023px) {
+  .today-page { --sky-room: clamp(14rem, 34vh, 19rem); }
+  .today-sky__sun { left: 50%; top: calc(4.6rem + var(--sky-room) * .32); }
+  .today-sky__cloud { left: 4%; }
+}

@@ -16,6 +16,7 @@ import { LoadingSkeleton } from "./loading-skeleton";
 import { NewsEnvelope, NewsLetter } from "./news-envelope";
 import { NewsMore } from "./news-more";
 import { NewsStory } from "./news-story";
+import { TodaySky } from "./today-sky";
 
 const SOON_DAYS = 7;
 const TASK_LIMIT = 6;
@@ -37,6 +38,23 @@ interface TodayPanelProps {
   onRetryTasks: () => void;
   onLocaleChange: (locale: Locale) => void;
   onSettings: () => void;
+}
+
+function LoadingNews({ label }: { label: string }) {
+  return <div className="today-loading" role="status"><span className="sr-only">{label}</span><i /><i /><i /><i /></div>;
+}
+
+/** The page before the scripts have run. It is part of the HTML, so the sky is the first thing painted. */
+export function TodayPlaceholder({ messages }: { messages: TranslationMessages }) {
+  return (
+    <div className="today-page">
+      <TodaySky hour={8} ready={false} paused />
+      <div className="safe-top h-[2.875rem] lg:hidden" />
+      <div className="today-grid">
+        <div className="today-news"><div className="today-news__header" /><LoadingNews label={messages.todayPage.loading} /></div>
+      </div>
+    </div>
+  );
 }
 
 export function TodayPanel({
@@ -91,6 +109,7 @@ export function TodayPanel({
 
   return (
     <div className="today-page">
+      <TodaySky hour={now.getHours()} ready={brief !== undefined} paused={opened !== null} />
       <div className="safe-top flex items-center justify-between gap-3 lg:hidden">
         <Brand messages={messages} compact />
         <div className="flex items-center gap-2">
@@ -114,9 +133,7 @@ export function TodayPanel({
             </a>}
           </header>
 
-          {news.status === "loading" && <div className="today-loading" role="status">
-            <span className="sr-only">{copy.loading}</span><i /><i /><i /><i />
-          </div>}
+          {news.status === "loading" && <LoadingNews label={copy.loading} />}
           {news.status === "error" && <div className="today-state" role="alert">
             <h2>{copy.errorTitle}</h2><p>{copy.errorDescription}</p>
             <button type="button" className="today-button" onClick={news.retry}>{messages.common.retry}</button>

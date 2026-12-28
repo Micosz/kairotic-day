@@ -52,7 +52,7 @@ import { TaskList } from "./task-list";
 import { TaskCalendar } from "./task-calendar";
 import { Toast, type ToastMessage } from "./toast";
 import { TodoPanel } from "./todo-panel";
-import { TodayPanel } from "./today-panel";
+import { TodayPanel, TodayPlaceholder } from "./today-panel";
 import { newsTaskDraft } from "@/features/news/news-task";
 import { ProjectPanel } from "./project-panel";
 import { getProjects } from "@/features/projects/project-selectors";
@@ -565,7 +565,7 @@ export function TaskFlowApp() {
             onConvert={openFromNews} onOpen={openDetail} onToggle={handleToggle}
             onAllTasks={() => handleViewChange("active")} onRetryTasks={() => void taskManager.loadTasks()}
             onLocaleChange={handleLocaleChange} onSettings={() => setSettingsOpen(true)}
-          /> : <LoadingSkeleton className="mt-6 lg:mt-0" messages={messages} />)
+          /> : <TodayPlaceholder messages={messages} />)
           : section === "projects" ? <ProjectPanel key={repositorySelection.scopeKey}
             courses={courseManager.courses} tasks={taskManager.tasks} now={referenceDate} locale={locale} messages={messages}
             status={taskManager.status} courseStatus={courseManager.status} selectedId={scopeIsCurrent ? selectedProjectId : null}

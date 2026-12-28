@@ -114,3 +114,11 @@ test("the words show before the pictures, which join when they are found", async
   await expect(page.locator(".news-lead img")).toHaveAttribute("src", pixel);
   expect(await page.locator(".news-lead").boundingBox()).toEqual(before);
 });
+
+test("someone who asked for less motion gets the drawn letters instead of the 3D ones", async ({ page }) => {
+  await open(page, ["2026-12-27"]);
+  await expect(page.getByRole("heading", { name: "เปิดรับ Hackathon" })).toBeVisible();
+  await page.waitForTimeout(600);
+  await expect(page.locator(".today-sky")).not.toHaveAttribute("data-flying");
+  await expect(page.locator(".today-sky__letters")).toHaveCSS("opacity", "1");
+});
