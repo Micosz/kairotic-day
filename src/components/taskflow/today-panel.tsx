@@ -13,6 +13,7 @@ import type { Task } from "@/types/task";
 import { Brand } from "./brand";
 import { LanguageSwitcher } from "./language-switcher";
 import { LoadingSkeleton } from "./loading-skeleton";
+import { NewsEnvelope, NewsLetter } from "./news-envelope";
 import { NewsStory } from "./news-story";
 
 const SOON_DAYS = 7;
@@ -43,7 +44,7 @@ export function TodayPanel({
   const copy = messages.todayPage;
   const todayKey = toDateKey(now);
   const news = useNews(todayKey);
-  const [category, setCategory] = useState<NewsCategory | "all">("all");
+  const [opened, setOpened] = useState<{ category: NewsCategory; origin: HTMLElement } | null>(null);
   const daysRef = useRef<HTMLDivElement>(null);
   const savedUrls = useMemo(() => linkedNewsUrls(tasks), [tasks]);
   const soon = useMemo(() => {
@@ -58,8 +59,11 @@ export function TodayPanel({
   const days = [...news.days.filter((day) => day.date < todayKey)].reverse();
   const todayCount = news.days.find((day) => day.date === todayKey)?.count ?? 0;
   const categories = NEWS_CATEGORIES.filter((option) => brief?.items.some((item) => item.category === option));
-  const activeCategory = category !== "all" && categories.includes(category) ? category : "all";
-  const stories = brief?.items.filter((item) => activeCategory === "all" || item.category === activeCategory) ?? [];
+  const envelopes = categories.map((category) => {
+    const letters = brief?.items.filter((item) => item.category === category) ?? [];
+    return { letters, category, name: copy[category], count: interpolate(copy.stories, { count: formatNumber(letters.length, locale) }), headline: letters[0].title };
+  });
+  const letter = opened && envelopes.find((envelope) => envelope.category === opened.category);
 
   useEffect(() => {
     const strip = daysRef.current;
@@ -95,20 +99,20 @@ export function TodayPanel({
           <header className="today-news__header">
             <div>
               <time dateTime={news.selectedDate}>{formatDate(fromDateKey(news.selectedDate), locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</time>
-              <h1 id="today-news-heading">{isToday ? copy.newsToday : copy.newsPast}</h1>
-              {brief && <p>{brief.items.length ? interpolate(copy.summary, { count: formatNumber(brief.items.length, locale) }) : copy.summaryLeadOnly}</p>}
+              <h1 id="today-news-heading"><span>{isToday ? copy.newsToday : copy.newsPast}</span></h1>
             </div>
-            {brief && <a className="today-button" href="#today-tasks">{copy.skipToTasks}</a>}
+            {brief && <a className="today-jump" href="#today-tasks">
+              {soon.length ? interpolate(copy.dueSoon, { count: formatNumber(soon.length, locale) }) : copy.skipToTasks}
+            </a>}
+            {days.length > 0 && <div ref={daysRef} className="today-days" role="group" aria-label={copy.chooseDay}>
+              {[...days, { date: todayKey, count: todayCount }].map((day) => (
+                <button key={day.date} type="button" aria-pressed={day.date === news.selectedDate} onClick={() => news.select(day.date === todayKey ? null : day.date)}>
+                  <strong>{day.date === todayKey ? copy.today : formatDate(fromDateKey(day.date), locale, { day: "numeric", month: "short" })}</strong>
+                  <span className="sr-only"> {day.count ? interpolate(copy.stories, { count: formatNumber(day.count, locale) }) : copy.noStories}</span>
+                </button>
+              ))}
+            </div>}
           </header>
-
-          {days.length > 0 && <div ref={daysRef} className="today-days" role="group" aria-label={copy.chooseDay}>
-            {[...days, { date: todayKey, count: todayCount }].map((day) => (
-              <button key={day.date} type="button" aria-pressed={day.date === news.selectedDate} onClick={() => { news.select(day.date === todayKey ? null : day.date); setCategory("all"); }}>
-                <strong>{day.date === todayKey ? copy.today : formatDate(fromDateKey(day.date), locale, { day: "numeric", month: "short" })}</strong>
-                <span>{day.count ? interpolate(copy.stories, { count: formatNumber(day.count, locale) }) : copy.noStories}</span>
-              </button>
-            ))}
-          </div>}
 
           {news.selected.status === "loading" && <div className="today-loading" role="status">
             <span className="sr-only">{copy.loading}</span><i /><i /><i /><i />
@@ -126,16 +130,12 @@ export function TodayPanel({
 
           {brief && <>
             <NewsStory key={brief.lead.url} {...storyProps} lead item={brief.lead} converted={savedUrls.has(brief.lead.url)} />
-            {categories.length > 1 && <div className="today-filters" role="group" aria-label={copy.filter}>
-              {(["all", ...categories] as const).map((option) => (
-                <button key={option} type="button" aria-pressed={option === activeCategory} onClick={() => setCategory(option)}>
-                  {copy[option]} ({formatNumber(option === "all" ? brief.items.length : brief.items.filter((item) => item.category === option).length, locale)})
-                </button>
+            {envelopes.length > 0 && <div className="today-mail" role="group" aria-label={copy.filter}>
+              {envelopes.map(({ category, name, count, headline }) => (
+                <NewsEnvelope key={category} {...{ category, name, count, headline }} label={interpolate(copy.openEnvelope, { topic: name, count, headline })}
+                  onOpen={(origin) => setOpened({ category, origin })} />
               ))}
             </div>}
-            {stories.length > 0 && <ul className="today-briefs">
-              {stories.map((item) => <li key={item.url}><NewsStory {...storyProps} item={item} converted={savedUrls.has(item.url)} /></li>)}
-            </ul>}
             {brief.watch && <p className="today-watch"><strong>{copy.watch}</strong> {brief.watch}</p>}
           </>}
         </section>
@@ -168,6 +168,13 @@ export function TodayPanel({
           {quickEntry}
         </section>
       </div>
+
+      {opened && letter && <NewsLetter key={letter.category} category={letter.category} name={letter.name} count={letter.count} headline={letter.headline}
+        origin={opened.origin} closeLabel={copy.closeLetter} onClosed={() => setOpened(null)}>
+        <ul className="letter__stories">
+          {letter.letters.map((item) => <li key={item.url}><NewsStory {...storyProps} item={item} converted={savedUrls.has(item.url)} /></li>)}
+        </ul>
+      </NewsLetter>}
     </div>
   );
 }

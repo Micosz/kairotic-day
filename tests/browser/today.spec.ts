@@ -41,12 +41,32 @@ test("a story becomes a task with its closing date and stays marked after reload
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
 });
 
-test("topics filter the short stories and past mornings can be read", async ({ page }) => {
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test(`an envelope opens into its own stories and folds away again (${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await open(page, ["2026-12-27", "2026-12-24"]);
+    const envelope = page.getByRole("button", { name: "เปิดซองสายงานเทค 2 ข่าว: ข่าวที่ 3" });
+    await envelope.click();
+    const letter = page.getByRole("dialog", { name: "สายงานเทค" });
+    await expect(letter.getByRole("listitem")).toHaveCount(2);
+
+    // Escape closes the task form first and leaves the letter open.
+    await letter.getByRole("button", { name: "เปลี่ยนเป็นงาน: ข่าวที่ 4" }).click();
+    const form = page.getByRole("dialog").filter({ has: page.locator('input[name="title"]') });
+    await expect(form).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(form).toBeHidden();
+    await expect(letter).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(letter).toBeHidden();
+    await expect(envelope).toBeFocused();
+    await expect(envelope.locator(".envelope")).toBeVisible();
+  });
+}
+
+test("past mornings can be read", async ({ page }) => {
   await open(page, ["2026-12-27", "2026-12-24"]);
-  const briefsList = page.locator(".today-briefs > li");
-  await expect(briefsList).toHaveCount(3);
-  await page.getByRole("button", { name: "สายงานเทค (2)" }).click();
-  await expect(briefsList).toHaveCount(2);
   await page.getByRole("group", { name: "เลือกวันของข่าว" }).getByRole("button", { name: /24 ธ.ค./ }).click();
   await expect(page.getByRole("heading", { name: "ข่าววันก่อน" })).toBeVisible();
 });

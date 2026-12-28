@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, Landmark, Laptop, Plus, TrendingUp, Trophy } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { interpolate, type Locale, type TranslationMessages } from "@/i18n";
 import { formatCompactDate } from "@/lib/date";
-import type { NewsCategory, NewsItem } from "@/types/news";
-
-const categoryIcons = { market: TrendingUp, tech: Laptop, politics: Landmark, event: Trophy } satisfies Record<NewsCategory, unknown>;
+import type { NewsItem } from "@/types/news";
+import { categoryIcons } from "./news-envelope";
 
 interface NewsStoryProps {
   item: NewsItem;
@@ -41,29 +40,23 @@ export function NewsStory({ item, lead = false, converted, todayKey, locale, mes
   const deadline = item.task?.dueDate && item.task.dueDate >= todayKey ? item.task.dueDate : null;
   return (
     <article className={lead ? "news-lead" : "news-brief"}>
-      {lead && <NewsPicture item={item} credit={interpolate(copy.imageCredit, { source: item.source })} />}
-      <div className="news-story__body">
-        <div className="news-story__meta">
-          <span className="news-tag" data-category={item.category}>{copy[item.category]}</span>
+      <NewsPicture item={item} credit={lead ? interpolate(copy.imageCredit, { source: item.source }) : undefined} />
+      <div className="news-story__text">
+        <Title className="news-story__title">{item.title}</Title>
+        {item.summary && <p className="news-story__summary">{item.summary}</p>}
+      </div>
+      <div className="news-story__actions">
+        <span>
+          {deadline && <em className="news-deadline">{interpolate(copy.due, { date: formatCompactDate(deadline, locale) })}</em>}
           <a className="news-source" href={item.url} target="_blank" rel="noopener noreferrer">
             <span>{item.source}</span><ArrowUpRight size={14} aria-hidden="true" /><span className="sr-only"> ({copy.opensNewTab})</span>
           </a>
-        </div>
-        <div className="news-story__main">
-          <div>
-            <Title className="news-story__title">{item.title}</Title>
-            {item.summary && <p className="news-story__summary">{item.summary}</p>}
-          </div>
-          {!lead && <NewsPicture item={item} />}
-        </div>
-        <div className="news-story__actions">
-          <span>{deadline && interpolate(copy.due, { date: formatCompactDate(deadline, locale) })}</span>
-          <button type="button" className="news-convert" data-suggested={deadline ? true : undefined} disabled={converted}
-            aria-label={interpolate(converted ? copy.convertedLabel : copy.convertLabel, { title: item.title })} onClick={() => onConvert(item)}>
-            {converted ? <Check size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
-            {converted ? copy.converted : copy.convert}
-          </button>
-        </div>
+        </span>
+        <button type="button" className="news-convert" disabled={converted}
+          aria-label={interpolate(converted ? copy.convertedLabel : copy.convertLabel, { title: item.title })} onClick={() => onConvert(item)}>
+          {converted && <Check size={15} aria-hidden="true" />}
+          {converted ? copy.converted : copy.convert}
+        </button>
       </div>
     </article>
   );
