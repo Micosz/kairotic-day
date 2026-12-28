@@ -65,6 +65,8 @@ at another copy, for example a local folder during development.
 `GET /api/news` lists the mornings and `GET /api/news/<date>` returns one. For a story without an
 `image`, the server reads the preview picture that the source page publishes for link sharing.
 Browsers load it straight from the source; when there is none, the topic's drawing is shown.
+The host may keep an answer for one minute and never serves an expired one, because the first
+visit of the day would otherwise get yesterday's list.
 
 **Make it a task** opens the task form with the title, closing date, summary and source link
 filled in. The link in the saved task is also what marks the story as added, so the mark follows

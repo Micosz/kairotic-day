@@ -8,9 +8,15 @@ import { findPreviewImage, isPublicPage } from "./news-preview";
 const NEWS_SOURCE = (process.env.TASKFLOW_NEWS_URL ?? "https://raw.githubusercontent.com/Micosz/taskflow/news").replace(/\/+$/, "");
 const PAGE_LIMIT = 512 * 1024;
 
+/**
+ * Short, and never served stale: with few readers the first visit of the morning is often the first
+ * in hours, and stale-while-revalidate would answer it with yesterday's news.
+ */
+export const NEWS_CACHE_CONTROL = "public, s-maxage=60";
+
 /** Null means the file is not there, which is normal on a morning without news. */
 async function readSource(path: string): Promise<unknown> {
-  const response = await fetch(`${NEWS_SOURCE}/${path}`, { next: { revalidate: 300 }, signal: AbortSignal.timeout(8_000) });
+  const response = await fetch(`${NEWS_SOURCE}/${path}`, { cache: "no-store", signal: AbortSignal.timeout(8_000) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`News source answered ${response.status}`);
   return response.json();

@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { GET as getDays } from "@/app/api/news/route";
 import { parseNewsBrief, parseNewsDays } from "@/features/news/news-format";
 import { findPreviewImage, isPublicPage } from "@/features/news/news-preview";
 import { linkedNewsUrls, newsTaskDraft } from "@/features/news/news-task";
@@ -63,5 +64,21 @@ describe("preview pictures", () => {
     for (const url of ["http://example.com", "https://127.0.0.1/", "https://[::1]/", "https://localhost/", "https://example.com:8443/", "https://db.internal/", "https://2130706433/"]) {
       expect(isPublicPage(url), url).toBe(false);
     }
+  });
+});
+
+describe("the list of mornings", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("is read again for each answer, and an expired answer is never served", async () => {
+    let days = [{ date: "2026-12-27", count: 6 }];
+    const source = vi.fn(async (...request: [string, RequestInit]) => { void request; return Response.json({ days }); });
+    vi.stubGlobal("fetch", source);
+    await getDays();
+    days = [{ date: "2026-12-28", count: 41 }, ...days];
+    const response = await getDays();
+    expect((await response.json()).days[0]).toEqual({ date: "2026-12-28", count: 41 });
+    expect(source.mock.lastCall?.[1].cache).toBe("no-store");
+    expect(response.headers.get("cache-control")).not.toContain("stale");
   });
 });
