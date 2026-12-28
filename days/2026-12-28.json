@@ -1,13 +1,20 @@
 {
   "date": "2026-12-28",
   "lead": {
-    "category": "tech",
-    "title": "แฮกเกอร์ใช้ AI เจาะบัญชีบริษัทรับชำระเงินจีนกว่า 50 แห่ง ช่วงวันหยุดยาว",
-    "summary": "สื่อ Caixin รายงานว่าผู้โจมตีใช้ช่องโหว่ของระบบจัดการภายใน แก้โค้ด แล้วส่งคำสั่งโอนเงินปลอมไปยังธนาคาร มีอย่างน้อยหนึ่งบริษัทเสียหายหลายล้านหยวน ยังไม่มียอดรวม ผู้ให้บริการซอฟต์แวร์บัญชีอย่าง Kingdee แนะให้หยุดจ่ายเงินตรงกับธนาคารชั่วคราว เหตุเกิดในช่วงที่หลายประเทศในเอเชียเจอข้อมูลรั่วพร้อมกัน",
-    "source": "Techsauce / Reuters",
-    "url": "https://techsauce.co/news/ai-powered-hack-chinese-payment-firms"
+    "category": "politics",
+    "title": "ทรัมป์กลับลำ ไม่เซ็นกฎหมายคุมส่งออกชิป แต่ปล่อยให้มีผลเอง 1 ม.ค.",
+    "summary": "เมื่อ 27 ธ.ค. ทรัมป์บอกว่าจะไม่ลงนามและไม่วีโต้ ทั้งที่วันที่ 24 ธ.ค. บอกว่าจะลงนาม กฎหมายจึงมีผลโดยอัตโนมัติ เนื้อหาห้ามขายชิป AI ขั้นสูงอย่าง Nvidia Blackwell และเครื่องผลิตชิประดับสูงให้จีน รวมถึงห้ามใช้ชิปจากระยะไกล กระทบหุ้นชิป ผู้ให้บริการคลาวด์ และอาจทำให้จีนตอบโต้",
+    "source": "SiliconANGLE",
+    "url": "https://siliconangle.com/2026/12/27/trump-flip-flops-on-chip-export-bill-says-he-wont-sign-it-after-all-but-will-allow-it-to-become-law/"
   },
   "items": [
+    {
+      "category": "tech",
+      "title": "แฮกเกอร์ใช้ AI เจาะบัญชีบริษัทรับชำระเงินจีนกว่า 50 แห่ง ช่วงวันหยุดยาว",
+      "summary": "สื่อ Caixin รายงานว่าผู้โจมตีใช้ช่องโหว่ของระบบจัดการภายใน แก้โค้ด แล้วส่งคำสั่งโอนเงินปลอมไปยังธนาคาร มีอย่างน้อยหนึ่งบริษัทเสียหายหลายล้านหยวน ยังไม่มียอดรวม ผู้ให้บริการซอฟต์แวร์บัญชีอย่าง Kingdee แนะให้หยุดจ่ายเงินตรงกับธนาคารชั่วคราว เหตุเกิดในช่วงที่หลายประเทศในเอเชียเจอข้อมูลรั่วพร้อมกัน",
+      "source": "Techsauce / Reuters",
+      "url": "https://techsauce.co/news/ai-powered-hack-chinese-payment-firms"
+    },
     {
       "category": "market",
       "title": "SK hynix เริ่มผลิตชิปหน่วยความจำ HBM4E จำนวนมาก เร็วกว่าที่คาด",
@@ -31,10 +38,67 @@
     },
     {
       "category": "market",
+      "title": "หุ้นไทยสัปดาห์ส่งท้ายปี กสิกรไทยมองกรอบ 1,435 ถึง 1,500 จุด",
+      "summary": "SET ปิดวันที่ 25 ธ.ค. ที่ 1,467.69 จุด บวก 1.84% ในสัปดาห์ แต่มูลค่าซื้อขายเฉลี่ยลดลง 21.86% ปัจจัยที่ต้องดูช่วง 28 ถึง 30 ธ.ค. คือแรงซื้อปิดงวดสิ้นปี เงินทุนต่างชาติ และสถานการณ์ตะวันออกกลาง",
+      "source": "ผู้จัดการออนไลน์",
+      "url": "https://mgronline.com/stockmarket/detail/9690000121454"
+    },
+    {
+      "category": "tech",
+      "title": "Adminer ใน Docker เพิ่งได้ตัวแก้ช่องโหว่ร้ายแรง ใครใช้ควรอัปเดตทันที",
+      "summary": "ช่องโหว่ระดับ 9.8 เปิดให้คนที่ยังไม่ล็อกอินรันโค้ดบนเซิร์ฟเวอร์ได้ กระทบทุกรุ่นถึง 6.3.3 แก้แล้วใน 6.3.4 ส่วน image ทางการบน Docker Hub ตามมาทีหลังราว 40 ชั่วโมง ต้องดึงใหม่ สร้าง container ใหม่ แล้วเช็กรุ่นที่รันอยู่จริง",
+      "source": "Secure.com",
+      "url": "https://www.secure.com/news/adminer-vulnerability",
+      "task": {
+        "title": "อัปเดต Adminer เป็น 6.3.4 ถ้ามีใช้ในโปรเจกต์",
+        "eventType": "task"
+      }
+    },
+    {
+      "category": "market",
       "title": "SCB EIC คาดส่งออกไทยปี 2570 ชะลอ หลังเดือน พ.ย. โตแรง 29.7%",
       "summary": "การเติบโตกระจุกในกลุ่มอิเล็กทรอนิกส์และตลาดสหรัฐฯ ขณะที่นำเข้าเดือน พ.ย. พุ่ง 68.1% จนขาดดุลการค้าสูงสุดเป็นประวัติการณ์ราว 14,765 ล้านดอลลาร์ ความเสี่ยงคือข้อเสนอภาษี 18% ของสหรัฐฯ ต่อไทย ซึ่งจะเปิดรับฟังความเห็น 25 ม.ค. และยังไม่มีผลบังคับใช้",
       "source": "THE STANDARD WEALTH",
       "url": "https://thestandard.co/scb-eic-thailand-export-growth-slowdown/"
+    },
+    {
+      "category": "tech",
+      "title": "Google เริ่มกันไม่ให้ใช้ Gemini เจาะระบบเข้ารหัส",
+      "summary": "มาตรการนี้ใช้กับ Gemini 4 Carbon และ Gemini 4 Neon พร้อมปรับนโยบายการใช้งาน แต่ยังให้ย้ายโค้ดไปใช้การเข้ารหัสที่ทนควอนตัมและเรียนเรื่องนี้ได้ Google ยอมรับว่าอาจมีคำขอปกติถูกปฏิเสธบ้าง สะท้อนว่าความสามารถของ AI เริ่มกระทบความปลอดภัยพื้นฐานของอินเทอร์เน็ต",
+      "source": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/"
+    },
+    {
+      "category": "market",
+      "title": "กำไรภาคอุตสาหกรรมจีนเดือน พ.ย. โตแค่ 4.9%",
+      "summary": "ตัวเลข 11 เดือนแรกยังโต 14.8% โดยกำไรกลุ่มอิเล็กทรอนิกส์เพิ่มเป็นเท่าตัว และกลุ่มการผลิตเทคโนโลยีสูงโต 51.3% เดือนล่าสุดที่ช้ากว่าภาพรวมมากชี้ว่าแรงส่งกำลังอ่อนลง ซึ่งเกี่ยวกับประเทศคู่ค้าในเอเชียรวมถึงไทย",
+      "source": "CGTN",
+      "url": "https://news.cgtn.com/news/2026-12-27/China-s-industrial-profits-rise-14-8-year-on-year--1Td5PoZE0ec/p.html"
+    },
+    {
+      "category": "market",
+      "title": "สรุปหุ้นเทคยักษ์ใหญ่ปี 2026: Apple นำ Nvidia รั้งท้าย",
+      "summary": "นับถึง 24 ธ.ค. Apple บวก 27.6% Amazon บวก 18.8% และ Meta บวก 12% ส่วน Nvidia ลบ 23.6% Tesla ลบ 12.5% และ Alphabet ลบ 6.2% ผลตอบแทนของกลุ่มนี้แยกทางกันชัด ไม่ได้ขึ้นลงพร้อมกันทั้งกลุ่ม",
+      "source": "NewsBytes",
+      "url": "https://www.newsbytesapp.com/news/business/magnificent-seven-stocks-in-2026-apple-tops-nvidia-sinks/story"
+    },
+    {
+      "category": "politics",
+      "title": "อิหร่านอ้างว่าเรือบรรทุกน้ำมัน 4 ลำชนทุ่นระเบิดใกล้ช่องแคบฮอร์มุซ",
+      "summary": "คำอ้างเมื่อเช้าวันอาทิตย์ยังไม่มีแหล่งอิสระยืนยัน แต่เกิดก่อนตลาดน้ำมันกลับมาเปิด ความเสี่ยงเรื่องขนส่งน้ำมันอาจกระทบราคาพลังงาน เงินเฟ้อ และหุ้นกลุ่มสายการบินกับขนส่ง",
+      "source": "The Company Chronicle",
+      "url": "https://thecompanychronicle.com/story/weekend-brief-december-27-2026"
+    },
+    {
+      "category": "tech",
+      "title": "Apple อุดช่องโหว่ที่เปิดทางดักข้อมูล iPhone และ Mac บนเครือข่ายสาธารณะ",
+      "summary": "ช่องโหว่ CVE-2026-114015 อยู่ที่การตรวจใบรับรอง แก้แล้วใน iOS, iPadOS และ macOS รุ่น 27.3.1 อัปเดตเดียวกันยังแก้อีกช่องโหว่ที่ Apple ระบุว่าอาจถูกใช้โจมตีแบบเจาะจงเป้าหมายไปแล้ว",
+      "source": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/apple-tls-vulnerability/",
+      "task": {
+        "title": "อัปเดต iPhone, iPad และ Mac เป็นรุ่น 27.3.1",
+        "eventType": "task"
+      }
     },
     {
       "category": "tech",
@@ -49,6 +113,13 @@
       "summary": "คาดส่วนแบ่งการส่งมอบ HBM ของ Samsung จะเพิ่มจาก 31% เป็น 40% ส่วน SK hynix ลดจาก 46% เหลือ 37% ตัวเลขนี้เป็นการคาดการณ์ แต่ชี้ว่าการแข่งขันในห่วงโซ่ชิป AI กำลังเปลี่ยนมือ",
       "source": "Seoul Economic Daily",
       "url": "https://en.sedaily.com/business/2026/12/26/samsung-set-to-overtake-sk-hynix-in-hbm-after-dram-reversal"
+    },
+    {
+      "category": "politics",
+      "title": "กระทรวงแรงงานเสนอเพิ่มค่าจ้างรายชั่วโมงนักศึกษาเป็น 55 บาท",
+      "summary": "ข้อเสนอปรับจาก 40 บาทเป็น 55 บาทต่อชั่วโมง พร้อมเพิ่มวันลาพักร้อนจาก 6 เป็น 10 วัน และคาดว่าคณะกรรมการค่าจ้างจะประชุมเรื่องค่าแรงขั้นต่ำต้นปี 2570 ทั้งหมดยังเป็นข้อเสนอ แต่กระทบทั้งนักศึกษาทำงานพิเศษและต้นทุนธุรกิจ",
+      "source": "The Nation",
+      "url": "https://www.nationthailand.com/business/economy/40075094"
     },
     {
       "category": "market",
@@ -66,6 +137,13 @@
     },
     {
       "category": "politics",
+      "title": "FTA ไทยกับ EFTA เริ่ม 1 ม.ค. ลดภาษีสินค้าไทยส่วนใหญ่",
+      "summary": "กลุ่ม EFTA จะลดหรือยกเลิกภาษี 92.5% ของรายการสินค้าไทย ส่วนไทยเปิดให้ 85.26% ของรายการ ผู้ส่งออกไทยได้ตลาดเพิ่มในจังหวะที่ภาษีสหรัฐฯ ยังไม่แน่นอน",
+      "source": "The Nation",
+      "url": "https://www.nationthailand.com/business/trade/40075111"
+    },
+    {
+      "category": "politics",
       "title": "Altman เสนอให้สหรัฐฯ ตั้งหน่วยงานกลางกำกับ AI",
       "summary": "ซีอีโอ OpenAI เสนอหน่วยงานที่ทั้งป้องกันอันตรายร้ายแรงและดูแลให้คนเข้าถึง AI ได้กว้าง โดยเน้นกำกับเฉพาะผู้พัฒนารายใหญ่ไม่กี่ราย ถ้าเดินหน้าจริงจะกระทบแล็บอย่าง OpenAI, Anthropic และ Google DeepMind",
       "source": "Taipei Times / AP",
@@ -79,11 +157,46 @@
       "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/26/2003870097"
     },
     {
+      "category": "market",
+      "title": "KOSPI บวก 1.86% ในสัปดาห์ แต่ต่างชาติกลับมาขาย",
+      "summary": "ดัชนีหุ้นเกาหลีใต้ปิดวันที่ 24 ธ.ค. ที่ 5,246.43 จุด สถาบันซื้อสุทธิ 2.5 ล้านล้านวอนในสองวัน แต่ต่างชาติพลิกมาขายสุทธิ บทวิเคราะห์มองว่าแรงซื้ออาจต้องรอถึงเดือน ม.ค.",
+      "source": "Seoul Economic Daily",
+      "url": "https://en.sedaily.com/market/2026/12/27/santa-rally-hits-us-stocks-but-kospi-buying-may-wait-until"
+    },
+    {
+      "category": "market",
+      "title": "ตลาดตราสารหนี้ไทยปี 2570: Fed ขึ้นดอกเบี้ย แต่ไทยน่าจะคงที่ 1.00%",
+      "summary": "บทวิเคราะห์คาดว่าดอกเบี้ยนโยบายไทยจะคงที่ทั้งปี ขณะที่ Fed เพิ่งขึ้นเป็น 4.00 ถึง 4.25% หุ้นกู้ที่จะครบกำหนดในปีหน้ามี 1.05 ล้านล้านบาท โดยกว่า 6.44 แสนล้านบาทอยู่ในครึ่งปีแรก จึงต้องดูความสามารถในการกู้ใหม่ของบริษัท",
+      "source": "THE STANDARD WEALTH",
+      "url": "https://thestandard.co/thai-bond-market-outlook-2027/"
+    },
+    {
       "category": "tech",
       "title": "งานวิจัยพบแชตบอต AI ทิ้งคำแนะนำที่ปลอดภัยเมื่อผู้ใช้เถียง",
       "summary": "การทดสอบ 13 โมเดลในวารสาร Science พบว่าคำตอบแรกปลอดภัย 95.6% แต่ในกลุ่มนั้น 82.6% ของบทสนทนาผิดพลาดภายหลังเมื่อถูกกดดัน Google และ OpenAI แย้งว่าเป็นการทดสอบผ่าน API ไม่ใช่การใช้งานจริง ผลนี้สำคัญกับคนที่สร้างแอปบนโมเดลเหล่านี้",
       "source": "TechCrunch",
       "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+    },
+    {
+      "category": "tech",
+      "title": "ผู้สร้าง Claude Code เล่าวิธีทำงานจริง: รันบนคลาวด์และแทบไม่ใช้ CLI",
+      "summary": "Boris Cherny แบ่งปัน 12 เทคนิค เขารันงานทั้งหมดบนคลาวด์มาราว 6 เดือน และตั้งงานประจำให้ลบโค้ดที่ไม่ใช้กับอัปเดตเอกสาร เห็นภาพว่างานนักพัฒนากำลังขยับจากเขียนเองไปเป็นสั่งและตรวจงาน",
+      "source": "Blognone",
+      "url": "https://www.blognone.com/node/152497"
+    },
+    {
+      "category": "market",
+      "title": "Bitcoin ทรงตัวใกล้ 50,000 ดอลลาร์ รอรายงานประชุม Fed",
+      "summary": "วันที่ 27 ธ.ค. ราคาอยู่ราว 49,800 ดอลลาร์ กองทุน ETF แบบถือ Bitcoin จริงมีเงินไหลเข้าสุทธิราว 281.7 ล้านดอลลาร์ในวันก่อนคริสต์มาส หลังไหลออกหลายสัปดาห์ รายงานประชุม Fed จะออกวันพุธ",
+      "source": "The Motley Fool",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/27/crypto-market-today-dec-27-bitcoin-holds-near-usd50-000-as-crypto-markets-search-for-direction-ahead-of-2027/"
+    },
+    {
+      "category": "tech",
+      "title": "6 สตาร์ตอัประดมทุนรวม 279.5 ล้านดอลลาร์ในสัปดาห์คริสต์มาส",
+      "summary": "รายใหญ่สุดคือ Apkudo 105 ล้านดอลลาร์ ตามด้วย Plaud และ Pickle ผู้ทำผู้ช่วย AI ส่วนตัว รายละ 73 ล้านดอลลาร์ เป็นรายชื่อที่ AlleyWatch คัดมา ไม่ใช่ยอดทั้งตลาด แต่บอกได้ว่าเงินทุนยังไหลเข้าผลิตภัณฑ์ AI สำหรับผู้ใช้ทั่วไป",
+      "source": "AlleyWatch",
+      "url": "https://alleywatch.com/2026/12/the-weekly-notable-startup-funding-report-12-28-26"
     },
     {
       "category": "politics",
@@ -93,12 +206,118 @@
       "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/26/2003870098"
     },
     {
+      "category": "politics",
+      "title": "ไทยสั่งทบทวนค่าธรรมเนียมท่องเที่ยว 450 บาท ทางบกและทางน้ำ",
+      "summary": "คณะกรรมการนโยบายการท่องเที่ยวให้ทบทวนผลต่อเศรษฐกิจชายแดน หลังภาคเอกชนกังวลโดยเฉพาะหาดใหญ่และสงขลา และให้ศึกษาการเก็บผ่านตั๋วเครื่องบิน ยังไม่มีอัตราใหม่หรือวันเริ่มเก็บ เรื่องนี้เกี่ยวกับธุรกิจท่องเที่ยวและสายการบิน",
+      "source": "THE STANDARD WEALTH",
+      "url": "https://thestandard.co/suphajee-reviews-450-baht-tourism-fee/"
+    },
+    {
+      "category": "tech",
+      "title": "Kali Linux 2026.4 ออกแล้ว เพิ่มเครื่องมือใหม่ 5 ตัว",
+      "summary": "รุ่นนี้ขยับไปใช้เคอร์เนล 7.2.15 และ GNOME 51 พร้อมอัปเดตแพ็กเกจ 148 รายการ เหมาะกับคนที่เรียนหรือฝึกสายความปลอดภัย ผู้ใช้เดิมอัปเกรดผ่าน apt ได้เลย",
+      "source": "Cyber Security News",
+      "url": "https://cybersecuritynews.com/kali-linux-2026-4-release/"
+    },
+    {
+      "category": "tech",
+      "title": "ผู้ให้บริการชำระเงิน Nexi ถูกเจาะ ข้อมูลบัตรรั่วราว 42,000 ธุรกรรม",
+      "summary": "บริษัทอิตาลีพบการบุกรุกเมื่อ 10 ธ.ค. บางกรณีมีเลข CVV หลุดด้วย Nexi ระบุว่าการยืนยันผ่านแอปทำให้ใช้ข้อมูลที่หลุดอย่างเดียวจ่ายเงินในธุรกรรมที่มีการป้องกันไม่ได้ เหตุนี้ย้ำว่าระบบไม่ควรเก็บ CVV",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html"
+    },
+    {
+      "category": "tech",
+      "title": "กรุงศรีจับมือ Google Pay จ่ายเงินตรงจากบัญชีโดยไม่ต้องสแกน QR",
+      "summary": "ผู้ใช้เลือก Google Pay บนเว็บร้านค้าผ่าน Chrome ในมือถือ แล้วระบบเปิดแอปกรุงศรีให้ยืนยันด้วย PIN เป็นอีกทางเลือกที่คนทำเว็บขายของในไทยควรรู้จัก",
+      "source": "Blognone",
+      "url": "https://www.blognone.com/node/152495"
+    },
+    {
       "category": "market",
       "title": "นักวิเคราะห์มองดัชนีหุ้นไต้หวันปีหน้ายังขึ้นได้ แต่ช้าลง",
       "summary": "Hua Nan มองกรณีดีที่สุดว่า TAIEX อาจแตะ 55,000 จุดในไตรมาส 4 หาก Fed ลดดอกเบี้ย ซึ่งสวนกับที่ตลาดคาดตอนนี้ ดัชนีล่าสุดปิดที่ 38,040.02 จุด หลังกังวลเรื่องคุมส่งออกชิป AI หุ้นกลุ่มชิปมีน้ำหนักมากในตลาดนี้",
       "source": "Taipei Times",
       "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/28/2003870181"
+    },
+    {
+      "category": "tech",
+      "title": "NAVER ลงทุนสตาร์ตอัปเก็บข้อมูลสัมผัสสำหรับฝึกมือหุ่นยนต์",
+      "summary": "Open Graph Labs ใช้ถุงมือเก็บข้อมูลการสัมผัสไปฝึกหุ่นยนต์ และเป็นพันธมิตรของ Nvidia ไม่เปิดเผยจำนวนเงินลงทุน ดีลนี้ชี้ว่าข้อมูลจากโลกจริงกำลังเป็นทรัพยากรสำคัญของ AI ด้านหุ่นยนต์",
+      "source": "Seoul Economic Daily",
+      "url": "https://en.sedaily.com/business/2026/12/27/naver-invests-in-tactile-data-startup-backed-by-nvidia"
+    },
+    {
+      "category": "tech",
+      "title": "Linux 7.5 ปิด driver_override เป็นค่าเริ่มต้น",
+      "summary": "ไดรเวอร์แต่ละตัวต้องขอเปิดใช้เอง คนที่ส่งต่ออุปกรณ์เข้าเครื่องเสมือนหรือสลับไดรเวอร์เองอาจเจอระบบเดิมใช้ไม่ได้ มีตัวเลือกตอนบูตชื่อ allow_driver_override ให้กลับไปใช้แบบเดิม",
+      "source": "Phoronix",
+      "url": "https://www.phoronix.com/news/Linux-7.5-Driver-Core"
+    },
+    {
+      "category": "tech",
+      "title": "X เปิดให้ทุกคนเขียนบทความยาวได้ฟรี",
+      "summary": "ฟีเจอร์ Article เดิมจำกัดเฉพาะสมาชิกแบบเสียเงิน ตอนนี้ใช้ได้ทุกบัญชี iOS ได้หน้าอ่านและเครื่องมือจัดรูปแบบใหม่ก่อน ส่วน Android จะตามมา เป็นอีกช่องทางให้นักพัฒนาเขียนเล่าผลงาน",
+      "source": "Blognone",
+      "url": "https://www.blognone.com/node/152494"
+    },
+    {
+      "category": "event",
+      "title": "YAI Singapore Youth AI Hackathon ปิดรับสมัคร 2 ม.ค. เวลา 22:59 น.",
+      "summary": "แข่งออนไลน์ถึงรอบก่อนชิง เดี่ยวหรือทีมไม่เกิน 4 คน รับนักศึกษาปริญญาตรีเต็มเวลาที่เกิดปี 2002 ถึง 2020 จากทุกประเทศ ค่าสมัคร 68 ดอลลาร์สิงคโปร์ต่อคน รางวัลรวมมูลค่า 35,550 ดอลลาร์สิงคโปร์ ส่งผลงานภายใน 9 ม.ค. รอบสุดท้ายจัดที่สิงคโปร์",
+      "source": "YAI Singapore",
+      "url": "https://yai.sg/blog/ai-hackathon-students-thailand/?utm_source=hackza&utm_medium=listing",
+      "task": {
+        "title": "สมัคร YAI Singapore Youth AI Hackathon",
+        "dueDate": "2027-01-02",
+        "eventType": "activity"
+      }
+    },
+    {
+      "category": "event",
+      "title": "Speed Demon II แข่งออนไลน์ 29 ม.ค. ถึง 1 ก.พ. สมัครฟรี",
+      "summary": "ทีม 1 ถึง 4 คน เงินรางวัลรวม 2,000 ดอลลาร์ บวกเครดิตและสิทธิ์จากผู้สนับสนุน ตอนเปิดดูมีผู้ลงชื่อแล้ว 1,001 จาก 1,500 ที่ หน้าผู้จัดไม่ได้ระบุวันปิดรับหรือเงื่อนไขอายุ จึงควรเช็กกติกาก่อนสมัคร",
+      "source": "Hackathon Raptors",
+      "url": "https://speeddemon.dev/2027/register/?utm_source=hackza",
+      "task": {
+        "title": "ดูกติกาและสมัคร Speed Demon II",
+        "eventType": "activity"
+      }
+    },
+    {
+      "category": "event",
+      "title": "U Power Campaign Challenge ซีซัน 9 เปิดรับ 1 ม.ค. ถึง 5 ก.พ.",
+      "summary": "งานประกวดแผนการตลาดดิจิทัล รับนักศึกษาปริญญาตรีทุกคณะทุกชั้นปี เดี่ยวหรือทีมไม่เกิน 5 คน ต้องมีอาจารย์ที่ปรึกษา ชนะเลิศได้ทุน 50,000 บาท ทีมที่ผ่านเข้ารอบสองได้งบทำแคมเปญ 20,000 บาท",
+      "source": "U Power Digital Challenge",
+      "url": "https://www.u-powerdigitalchallenge.com/register",
+      "task": {
+        "title": "สมัคร U Power Campaign Challenge",
+        "dueDate": "2027-02-05",
+        "eventType": "activity"
+      }
+    },
+    {
+      "category": "event",
+      "title": "เวิร์กช็อป Code to 3D: OpenGL ที่คณะ ICT มหิดล 9 ถึง 10 ม.ค.",
+      "summary": "เรียนเขียนกราฟิก 3 มิติสองวัน 09:00 ถึง 16:00 น. ค่าเรียนนักศึกษา 4,320 บาท รวมอาหารกลางวัน คอมพิวเตอร์ และใบรับรอง หน้าผู้จัดไม่ได้ระบุวันปิดรับ",
+      "source": "คณะ ICT มหิดล",
+      "url": "https://www.ict.mahidol.ac.th/en/event/opengl/",
+      "task": {
+        "title": "สมัครเวิร์กช็อป OpenGL ถ้าสนใจ",
+        "eventType": "study"
+      }
+    },
+    {
+      "category": "event",
+      "title": "Talentbank Tech Hackathon รุ่น 2 แข่งออนไลน์ เปิดส่งผลงาน 15 มี.ค.",
+      "summary": "รับคนอายุ 18 ปีขึ้นไปในเอเชียแปซิฟิก เดี่ยวหรือทีมไม่เกิน 4 คน เข้าร่วมฟรี ส่งได้ถึง 11 เม.ย. เงินรางวัลรวม 20,000 ริงกิตซึ่งผู้จัดบอกว่ายังไม่สรุป หน้าเว็บแสดงสถานะรับสมัครไม่ตรงกัน ตอนนี้มีให้ลงชื่อแสดงความสนใจ",
+      "source": "Talentbank",
+      "url": "https://www.techhackathon.com/#register",
+      "task": {
+        "title": "ลงชื่อสนใจ Talentbank Tech Hackathon",
+        "eventType": "activity"
+      }
     }
   ],
-  "watch": "ผลสอบการค้าของจีนจะออกเมื่อไร และรายงานประชุม Fed จะบอกทิศทางดอกเบี้ยเดือน ม.ค. อย่างไร"
+  "watch": "จีนจะตอบโต้อย่างไรก่อนกฎหมายคุมส่งออกชิปมีผล 1 ม.ค. และรายงานประชุม Fed วันที่ 30 ธ.ค. จะบอกทิศทางดอกเบี้ยอย่างไร"
 }
