@@ -21,15 +21,6 @@
   display: inline-flex; align-items: center; min-height: 44px; border-radius: 8px; padding: .4rem .9rem;
   color: var(--warm-ink); background: var(--warm-wash); font-size: .88rem; font-weight: 700; white-space: nowrap;
 }
-.today-days { position: relative; display: flex; flex: 0 1 auto; gap: .4rem; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 3px; margin: -3px; }
-.today-days::-webkit-scrollbar { display: none; }
-.today-days button {
-  flex: none; min-height: 44px; border: 1px solid var(--edge); border-radius: 8px; padding: .4rem .8rem;
-  color: var(--quiet-ink); background: var(--sheet); font-size: .88rem; line-height: 1.5; white-space: nowrap;
-}
-.today-days strong { font-weight: 600; }
-.today-days button:hover { background: var(--wash); }
-.today-days button[aria-pressed="true"] { border-color: var(--olive); color: var(--ink); background: var(--wash); }
 .today-button, .news-convert {
   display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; border: 1.5px solid var(--edge); border-radius: 8px; padding: .35rem 1rem;
   color: var(--ink); background: var(--sheet); font-size: .88rem; font-weight: 600; white-space: nowrap;
@@ -128,9 +119,13 @@
   background: repeating-linear-gradient(-45deg, var(--envelope-inside) 0 13px, transparent 13px 21px, var(--envelope) 21px 34px, transparent 34px 42px) 0 0 / 100% 9px no-repeat;
 }
 .letter__page > h2 { padding-right: 3.5rem; color: var(--news-color); font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 700; line-height: 1.4; }
-.letter__page > p { color: var(--quiet-ink); font-size: .94rem; }
-.letter__stories { margin-top: .9rem; }
-.letter__stories > li { border-top: 1px solid var(--rule); padding: 1.15rem 0; }
+.letter__day { margin-top: .5rem; }
+.letter__day + .letter__day { margin-top: 1.6rem; }
+.letter__day > h3 { position: sticky; top: 0; z-index: 1; padding: .7rem 3.5rem .7rem 0; border-bottom: 2px solid var(--news-color); background: var(--sheet); font-size: 1.05rem; font-weight: 700; line-height: 1.5; }
+.letter__day > h3 span { color: var(--quiet-ink); font-size: .92rem; font-weight: 400; }
+.letter__day li { padding: 1.15rem 0; }
+.letter__day li + li { border-top: 1px solid var(--rule); }
+.letter__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem; min-height: 5rem; border-top: 1px solid var(--rule); color: var(--quiet-ink); font-size: .92rem; }
 .letter__close { position: absolute; top: 1.4rem; right: 1.1rem; z-index: 2; display: grid; width: 44px; height: 44px; place-items: center; border: 1.5px solid var(--edge); border-radius: 50%; background: var(--sheet); }
 .letter__close:hover { background: var(--wash); }
 .today-watch { border-radius: 4px; padding: 1rem 1.1rem; background: var(--sheet); font-size: .94rem; line-height: 1.75; overflow-wrap: anywhere; }

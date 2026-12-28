@@ -9,6 +9,8 @@ const briefs: Record<string, unknown> = {
     lead: story(1, "event", { title: "เปิดรับ Hackathon", task: { title: "สมัคร Hackathon", dueDate: "2027-01-03", eventType: "activity" } }),
     items: [story(2, "market"), story(3, "tech"), story(4, "tech")],
   },
+  // Ends with a story that was already told on the 27th.
+  "2026-12-26": { date: "2026-12-26", lead: story(5, "tech"), items: [story(6, "market"), story(4, "tech")] },
   "2026-12-24": { date: "2026-12-24", lead: story(9, "politics", { title: "ข่าววันก่อน" }), items: [] },
 };
 
@@ -16,7 +18,7 @@ async function open(page: Page, dates: string[], now = "2026-12-27T08:30:00+07:0
   await page.route("**/*", (route) => {
     const { hostname, pathname } = new URL(route.request().url());
     if (hostname !== "127.0.0.1") return route.abort();
-    if (pathname === "/api/news") return route.fulfill({ json: { days: dates.map((date) => ({ date, count: 4 })) } });
+    if (pathname === "/api/news") return route.fulfill({ json: { days: dates.map((date) => ({ date, count: 1 })) } });
     if (pathname.startsWith("/api/news/")) return route.fulfill({ json: briefs[pathname.split("/").pop()!] });
     return route.continue();
   });
@@ -49,6 +51,7 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     await envelope.click();
     const letter = page.getByRole("dialog", { name: "สายงานเทค" });
     await expect(letter.getByRole("listitem")).toHaveCount(2);
+    await expect(letter.getByRole("status")).toHaveText("หมดแล้ว ไม่มีข่าวเก่ากว่านี้");
 
     // Escape closes the task form first and leaves the letter open.
     await letter.getByRole("button", { name: "เปลี่ยนเป็นงาน: ข่าวที่ 4" }).click();
@@ -65,18 +68,31 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
   });
 }
 
-test("past mornings can be read", async ({ page }) => {
-  await open(page, ["2026-12-27", "2026-12-24"]);
-  await page.getByRole("group", { name: "เลือกวันของข่าว" }).getByRole("button", { name: /24 ธ.ค./ }).click();
+test("earlier mornings continue below the newest one in the same letter", async ({ page }) => {
+  await open(page, ["2026-12-27", "2026-12-26", "2026-12-24"]);
+  // Politics is quiet this morning, so its envelope comes from the last morning that had some.
+  await page.getByRole("button", { name: "เปิดซองการเมือง 1 ข่าว: ข่าววันก่อน" }).click();
+  const politics = page.getByRole("dialog", { name: "การเมือง" });
+  await expect(politics.getByRole("heading", { name: /24 ธ.ค./ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(politics).toBeHidden();
+
+  await page.getByRole("button", { name: /^เปิดซองสายงานเทค 2 ข่าว/ }).click();
+  const tech = page.getByRole("dialog", { name: "สายงานเทค" });
+  await expect(tech.getByRole("heading", { name: /^(วันนี้|เมื่อวาน)/ })).toHaveText(["วันนี้ 2 ข่าว", "เมื่อวาน 1 ข่าว"]);
+  await expect(tech.getByRole("listitem")).toHaveCount(3);
+});
+
+test("before the morning news arrives the latest round stays on the page", async ({ page }) => {
+  await open(page, ["2026-12-24"]);
+  await expect(page.getByRole("heading", { name: "ข่าวล่าสุด" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "ข่าววันก่อน" })).toBeVisible();
 });
 
-test("a morning without news leads with tasks and offers the latest round", async ({ page }) => {
+test("without any news a phone leads with tasks", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await open(page, ["2026-12-24"]);
-  await expect(page.getByRole("heading", { name: "วันนี้ยังไม่มีข่าวเช้า" })).toBeVisible();
+  await open(page, []);
+  await expect(page.getByRole("heading", { name: "ยังไม่มีข่าวในหน้านี้" })).toBeVisible();
   const [tasks, news] = await Promise.all([page.locator("#today-tasks").boundingBox(), page.locator(".today-news").boundingBox()]);
   expect(tasks!.y).toBeLessThan(news!.y);
-  await page.getByRole("button", { name: "อ่านข่าววันที่ 24 ธ.ค." }).click();
-  await expect(page.getByRole("heading", { name: "ข่าววันก่อน" })).toBeVisible();
 });

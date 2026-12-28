@@ -48,7 +48,10 @@ The preference boundary is intentionally local today and can later be backed by 
 
 **Today** is the first page that opens. It pairs the morning news with tasks that are overdue
 or due within seven days, plus the same quick entry as the overview. On a phone the news comes
-first; on a morning without news the tasks do.
+first; before any news exists the tasks do.
+
+The page always shows the newest morning. Earlier mornings are not a separate view: inside each
+envelope they continue below the newest stories, one day at a time as the reader scrolls.
 
 News is read, never written, by the app. The `news` branch holds plain JSON:
 

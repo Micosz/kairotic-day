@@ -36,7 +36,7 @@ function NewsPicture({ item, credit }: { item: NewsItem; credit?: string }) {
 
 export function NewsStory({ item, lead = false, converted, todayKey, locale, messages, onConvert }: NewsStoryProps) {
   const copy = messages.todayPage;
-  const Title = lead ? "h2" : "h3";
+  const Title = lead ? "h2" : "h4";
   const deadline = item.task?.dueDate && item.task.dueDate >= todayKey ? item.task.dueDate : null;
   return (
     <article className={lead ? "news-lead" : "news-brief"}>
