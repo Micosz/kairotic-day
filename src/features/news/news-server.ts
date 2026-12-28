@@ -1,12 +1,15 @@
 import { unstable_cache } from "next/cache";
+import { after } from "next/server";
 import { isValidDateKey } from "@/lib/date";
-import type { NewsBrief, NewsDay } from "@/types/news";
+import type { NewsBrief, NewsDay, NewsItem } from "@/types/news";
 import { parseNewsBrief, parseNewsDays } from "./news-format";
 import { findPreviewImage, isPublicPage } from "./news-preview";
 
 /** The `news` branch of the repository holds one JSON file per morning. */
 const NEWS_SOURCE = (process.env.TASKFLOW_NEWS_URL ?? "https://raw.githubusercontent.com/Micosz/taskflow/news").replace(/\/+$/, "");
 const PAGE_LIMIT = 512 * 1024;
+/** Long enough to read remembered pictures, too short to notice when a news site has to be asked. */
+const PICTURE_WAIT_MS = 200;
 
 /**
  * Short, and never served stale: with few readers the first visit of the morning is often the first
@@ -53,17 +56,44 @@ const readPreviewImage = unstable_cache(async (pageUrl: string): Promise<string 
   return findPreviewImage(await readHead(response), response.url);
 }, ["news-preview-image"], { revalidate: 86_400 });
 
-export async function getNewsDays(): Promise<NewsDay[]> {
+async function getNewsDays(): Promise<NewsDay[]> {
   return parseNewsDays(await readSource("index.json"));
 }
 
-export async function getNewsBrief(date: string): Promise<NewsBrief | null> {
-  if (!isValidDateKey(date)) return null;
-  const brief = parseNewsBrief(await readSource(`days/${date}.json`));
-  if (!brief) return null;
-  const [lead, ...items] = await Promise.all([brief.lead, ...brief.items].map(async (item) => ({
+async function withPictures(brief: NewsBrief): Promise<NewsBrief> {
+  const [lead, ...items] = await Promise.all([brief.lead, ...brief.items].map(async (item): Promise<NewsItem> => ({
     ...item,
     image: item.image ?? (isPublicPage(item.url) ? await readPreviewImage(item.url).catch(() => null) : null),
   })));
   return { ...brief, lead, items };
+}
+
+async function readBrief(date: string): Promise<NewsBrief | null> {
+  return parseNewsBrief(await readSource(`days/${date}.json`));
+}
+
+export async function getNewsBrief(date: string): Promise<NewsBrief | null> {
+  if (!isValidDateKey(date)) return null;
+  const brief = await readBrief(date);
+  return brief && withPictures(brief);
+}
+
+/** The list with its newest morning, so the page needs one trip. Slow pictures never hold up the words. */
+export async function getLatestNews(): Promise<{ days: NewsDay[]; latest: NewsBrief | null }> {
+  const days = await getNewsDays();
+  // The page asks for the morning by itself when it is missing here.
+  const brief = days.length ? await readBrief(days[0].date).catch(() => null) : null;
+  if (!brief) return { days, latest: null };
+  const complete = withPictures(brief);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const words = new Promise<NewsBrief>((resolve) => {
+    timer = setTimeout(() => {
+      // Keep looking after the answer has left, so the pictures are ready when the page asks.
+      after(() => complete);
+      resolve({ ...brief, picturesPending: true });
+    }, PICTURE_WAIT_MS);
+  });
+  const latest = await Promise.race([complete, words]);
+  clearTimeout(timer);
+  return { days, latest };
 }

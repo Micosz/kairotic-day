@@ -57,12 +57,12 @@ export function TodayPanel({
   const envelopes = useMemo(() => {
     const seen = new Set<string>();
     // The newest top story has its own place on the page. Older ones go into their envelope.
-    const mornings = news.mornings.map(({ date, lead, items }, index) => ({
-      date,
+    const mornings = news.mornings.map(({ date, lead, items, picturesPending }, index) => ({
+      date, picturesPending,
       items: (index === 0 ? items : [lead, ...items]).filter((item) => item.url !== news.mornings[0].lead.url && !seen.has(item.url) && seen.add(item.url)),
     }));
     return NEWS_CATEGORIES.flatMap((category) => {
-      const letters = mornings.map(({ date, items }) => ({ date, items: items.filter((item) => item.category === category) })).filter(({ items }) => items.length);
+      const letters = mornings.map(({ date, items, picturesPending }) => ({ date, picturesPending, items: items.filter((item) => item.category === category) })).filter(({ items }) => items.length);
       return letters.length ? { category, letters, name: copy[category], count: interpolate(copy.stories, { count: formatNumber(letters[0].items.length, locale) }), headline: letters[0].items[0].title } : [];
     });
   }, [copy, locale, news.mornings]);
@@ -126,7 +126,7 @@ export function TodayPanel({
           </div>}
 
           {brief && <>
-            <NewsStory key={brief.lead.url} {...storyProps} lead item={brief.lead} converted={savedUrls.has(brief.lead.url)} />
+            <NewsStory key={brief.lead.url} {...storyProps} lead item={brief.lead} picturePending={brief.picturesPending} converted={savedUrls.has(brief.lead.url)} />
             {envelopes.length > 0 && <div className="today-mail" role="group" aria-label={copy.filter}>
               {envelopes.map(({ category, name, count, headline }) => (
                 <NewsEnvelope key={category} {...{ category, name, count, headline }} label={interpolate(copy.openEnvelope, { topic: name, count, headline })}
@@ -168,10 +168,10 @@ export function TodayPanel({
 
       {opened && letter && <NewsLetter key={letter.category} category={letter.category} name={letter.name} count={letter.count} headline={letter.headline}
         origin={opened.origin} closeLabel={copy.closeLetter} onClosed={() => setOpened(null)}>
-        {letter.letters.map(({ date, items }) => (
+        {letter.letters.map(({ date, items, picturesPending }) => (
           <section key={date} className="letter__day">
             <h3><time dateTime={date}>{dayLabel(date)}</time> <span>{interpolate(copy.stories, { count: formatNumber(items.length, locale) })}</span></h3>
-            <ul>{items.map((item) => <li key={item.url}><NewsStory {...storyProps} item={item} converted={savedUrls.has(item.url)} /></li>)}</ul>
+            <ul>{items.map((item) => <li key={item.url}><NewsStory {...storyProps} item={item} picturePending={picturesPending} converted={savedUrls.has(item.url)} /></li>)}</ul>
           </section>
         ))}
         <NewsMore state={older} step={news.mornings.length} onMore={loadOlder} onRetry={news.retry} messages={messages} />

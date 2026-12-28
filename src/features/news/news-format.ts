@@ -59,7 +59,12 @@ export function parseNewsBrief(value: unknown): NewsBrief | null {
     .filter((item) => item !== null);
   const unique = stories.filter((item, index) => stories.findIndex((other) => other.url === item.url) === index);
   const [lead, ...items] = unique;
-  return lead ? { date, lead, items, watch: text(value.watch, 300) } : null;
+  return lead ? { date, lead, items, watch: text(value.watch, 300), ...(value.picturesPending === true && { picturesPending: true }) } : null;
+}
+
+/** The newest morning that comes along with the list. */
+export function parseLatestNews(value: unknown): NewsBrief | null {
+  return isObject(value) ? parseNewsBrief(value.latest) : null;
 }
 
 /** Newest day first. */
