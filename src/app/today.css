@@ -6,7 +6,7 @@
 .today-page [data-category="tech"], .today-page[data-category="tech"] { --envelope: #b3c8ea; --envelope-flap: #a3bbe0; --envelope-inside: #7894bf; --seal: #2f5a92; --news-tint: #dde8f7; --news-color: var(--news-tech); }
 .today-page [data-category="politics"], .today-page[data-category="politics"] { --envelope: #ebbace; --envelope-flap: #e0aac0; --envelope-inside: #b97c95; --seal: #a8324f; --news-tint: #f8e1ea; --news-color: var(--news-politics); }
 .today-page [data-category="event"], .today-page[data-category="event"] { --envelope: #e3cf92; --envelope-flap: #d8c280; --envelope-inside: #ab9353; --seal: #9a6a14; --news-tint: #f3ebcf; --news-color: var(--news-event); }
-[data-theme="dark"] .today-page { --crease: rgb(255 255 255 / .035); --sheet: #1c221c; --rule: #414a3f; }
+[data-theme="dark"] .today-page { --sheet: #1c221c; --rule: #414a3f; }
 [data-theme="dark"] :is(.today-page [data-category], .today-page[data-category]) { --news-tint: color-mix(in srgb, var(--news-color) 12%, var(--sheet)); }
 .app-canvas:has(.today-page) { --desk: #e9dec9; background: var(--desk); }
 .app-canvas[data-theme="dark"]:has(.today-page) { --desk: #0e100d; }
@@ -63,9 +63,12 @@
 .news-lead .news-story__summary { margin-top: .75rem; font-size: 1rem; line-height: 1.8; }
 .news-lead .news-convert:not(:disabled) { border-color: var(--olive); color: var(--olive-ink); background: var(--olive); }
 .news-lead .news-convert:not(:disabled):hover { background: color-mix(in srgb, var(--olive) 85%, var(--ink)); }
-.news-brief { display: grid; grid-template: "text picture" auto "actions actions" auto / minmax(0, 1fr) auto; gap: .5rem 1rem; }
+.news-brief { display: grid; grid-template: "text picture" auto "actions actions" auto / minmax(0, 1fr) clamp(6rem, 28%, 13rem); gap: .5rem 1rem; }
 .news-brief .news-story__text { grid-area: text; }
-.news-brief .news-picture { grid-area: picture; width: 84px; height: 84px; }
+.news-brief .news-picture { grid-area: picture; align-self: start; aspect-ratio: 1.91; }
+/* The whole picture in its own shape. The ratio only holds the place until it has loaded. */
+.news-brief .news-picture:has(img) { aspect-ratio: auto; background: none; }
+.news-brief .news-picture img { height: auto; max-height: 13rem; aspect-ratio: auto 1.91; border-radius: 8px; object-fit: contain; }
 .news-brief .news-story__actions { grid-area: actions; }
 
 /* Envelopes: the topic on the flap, wax over its point, and the first headline written on the front. */
@@ -110,9 +113,6 @@
 .letter-fold .letter-stage__face { container-type: normal; background: var(--sheet); }
 .letter-fold .letter-fold__back { display: grid; place-items: center; transform: rotateX(180deg); color: var(--news-color); background: linear-gradient(var(--sheet), color-mix(in srgb, var(--sheet) 90%, #8a6a30)); font-size: 1.7rem; font-weight: 700; }
 .letter { z-index: 9; overflow: hidden; border-radius: 4px; background: var(--sheet); box-shadow: 0 30px 60px -20px rgb(30 20 5 / .6); visibility: hidden; }
-.letter::before, .letter::after { position: absolute; right: 0; left: 0; z-index: 1; height: 26px; margin-top: -13px; background: linear-gradient(transparent, rgb(90 70 30 / .07) 49%, var(--crease, rgb(255 255 255 / .16)) 51%, transparent); content: ""; pointer-events: none; }
-.letter::before { top: 33.333%; }
-.letter::after { top: 66.666%; }
 .letter__scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; outline: none; }
 .letter__page {
   padding: calc(1.7rem + 9px) clamp(1.1rem, 4vw, 2.75rem) 1.8rem;
@@ -159,8 +159,7 @@
   .news-lead > :is(figure, .news-picture) { grid-area: picture; }
   .news-lead .news-story__text { grid-area: text; align-self: center; }
   .news-lead .news-story__actions { grid-area: actions; }
-  .news-brief { grid-template: "text picture" 1fr "actions picture" auto / minmax(0, 1fr) auto; }
-  .news-brief .news-picture { width: 104px; height: 104px; }
+  .news-brief { grid-template: "text picture" 1fr "actions picture" auto / minmax(0, 1fr) clamp(6rem, 28%, 13rem); column-gap: 1.5rem; }
 }
 /* On a wide screen the tasks sit beside the top story and the envelopes use the full width. */
 @media (min-width: 1024px) {
