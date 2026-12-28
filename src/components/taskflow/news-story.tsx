@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, Landmark, Laptop, TrendingUp, Trophy } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { interpolate, type Locale, type TranslationMessages } from "@/i18n";
 import { formatCompactDate } from "@/lib/date";
-import type { NewsCategory, NewsItem } from "@/types/news";
-
-const categoryIcons = { market: TrendingUp, tech: Laptop, politics: Landmark, event: Trophy } satisfies Record<NewsCategory, unknown>;
+import type { NewsItem } from "@/types/news";
+import { categoryIcons } from "./news-envelope";
 
 interface NewsStoryProps {
   item: NewsItem;
@@ -19,7 +18,7 @@ interface NewsStoryProps {
 }
 
 /** The source's own preview picture, or a drawn stand-in when it has none or refuses to load. */
-export function NewsPicture({ item, credit }: { item: NewsItem; credit?: string }) {
+function NewsPicture({ item, credit }: { item: NewsItem; credit?: string }) {
   const [failedImage, setFailedImage] = useState<string | null>(null);
   const Icon = categoryIcons[item.category];
   const image = item.image !== failedImage ? item.image : null;

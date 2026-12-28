@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, IBM_Plex_Sans_Thai } from "next/font/google";
+import { Geist, Geist_Mono, IBM_Plex_Sans_Thai, Mali } from "next/font/google";
 
 import { translations } from "@/i18n/translations";
 
@@ -27,6 +27,9 @@ const plexThai = IBM_Plex_Sans_Thai({
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
+
+// The handwriting on the news envelopes, loaded only when a page shows it.
+const mali = Mali({ variable: "--font-hand", subsets: ["thai", "latin"], weight: "600", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   title: {
@@ -65,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${plexThai.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${plexThai.variable} ${mali.variable}`}
     >
       <body>{children}</body>
     </html>

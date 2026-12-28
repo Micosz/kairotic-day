@@ -18,7 +18,7 @@ const english = {
   todayPage: {
     title: "Today", newsToday: "This morning’s news", newsPast: "Morning news",
     skipToTasks: "Go to tasks", dueSoon: "Due soon {count}", chooseDay: "Choose a day of news", today: "Today", stories: "{count} stories", noStories: "No news",
-    filter: "Choose an envelope of news", moreStories: "Read {count} more in this envelope", market: "Markets", tech: "Tech", politics: "Politics", event: "Contests",
+    filter: "Choose an envelope of news", openEnvelope: "Open the {topic} envelope, {count}: {headline}", closeLetter: "Fold the letter away", market: "Markets", tech: "Tech", politics: "Politics", event: "Contests",
     convert: "Make it a task", converted: "Added as a task", convertLabel: "Make a task from {title}", convertedLabel: "Already added as a task: {title}",
     due: "Due {date}", watch: "Watch next", imageCredit: "Picture: {source}", opensNewTab: "opens in a new tab",
     emptyTitle: "No morning news today", emptyDescription: "News does not come every day. Read the latest round, or carry on with today’s tasks.",
@@ -451,7 +451,7 @@ const thai: TranslationMessages = {
   todayPage: {
     title: "วันนี้", newsToday: "ข่าวเช้าวันนี้", newsPast: "ข่าวเช้า",
     skipToTasks: "ข้ามไปดูงาน", dueSoon: "งานใกล้ส่ง {count}", chooseDay: "เลือกวันของข่าว", today: "วันนี้", stories: "{count} ข่าว", noStories: "ไม่มีข่าว",
-    filter: "เลือกซองข่าว", moreStories: "อ่านอีก {count} เรื่องในซองนี้", market: "หุ้นและตลาด", tech: "สายงานเทค", politics: "การเมือง", event: "งานแข่ง",
+    filter: "เลือกซองข่าว", openEnvelope: "เปิดซอง{topic} {count}: {headline}", closeLetter: "พับจดหมายเก็บ", market: "หุ้นและตลาด", tech: "สายงานเทค", politics: "การเมือง", event: "งานแข่ง",
     convert: "เปลี่ยนเป็นงาน", converted: "เพิ่มเป็นงานแล้ว", convertLabel: "เปลี่ยนเป็นงาน: {title}", convertedLabel: "เพิ่มเป็นงานแล้ว: {title}",
     due: "กำหนด {date}", watch: "จับตาต่อ", imageCredit: "ภาพจาก {source}", opensNewTab: "เปิดในแท็บใหม่",
     emptyTitle: "วันนี้ยังไม่มีข่าวเช้า", emptyDescription: "ข่าวไม่ได้มาทุกวัน อ่านรอบล่าสุด หรือดูงานของวันนี้ต่อได้เลย",
