@@ -134,7 +134,6 @@ export function NewsLetter({ origin, closeLabel, onClosed, children, ...text }: 
         <div ref={page} className="letter__scroll" data-letter-page tabIndex={-1}>
           <div className="letter__page">
             <h2 id={titleId}>{text.name}</h2>
-            <p>{text.count}</p>
             {children}
           </div>
         </div>

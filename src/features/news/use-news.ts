@@ -6,7 +6,8 @@ import { parseNewsBrief, parseNewsDays } from "./news-format";
 
 type Loaded<T> = { status: "loading" } | { status: "error" } | { status: "ready"; value: T };
 
-const briefs = new Map<string, NewsBrief>();
+/** Mornings read so far, by date. Kept while the app is open, so coming back to the page is instant. */
+let cache: Record<string, NewsBrief> = {};
 
 async function readJson(path: string, signal: AbortSignal): Promise<unknown> {
   const response = await fetch(path, { signal });
@@ -14,12 +15,13 @@ async function readJson(path: string, signal: AbortSignal): Promise<unknown> {
   return response.json();
 }
 
-/** Loads the list of mornings, then the chosen one. A null choice means that day has no news. */
+/** Reads the newest morning first. Older mornings join below it one at a time, as they are asked for. */
 export function useNews(todayKey: string) {
   const [attempt, setAttempt] = useState(0);
   const [days, setDays] = useState<Loaded<NewsDay[]>>({ status: "loading" });
-  const [chosen, setChosen] = useState<string | null>(null);
-  const [brief, setBrief] = useState<{ key: string; state: Loaded<NewsBrief> } | null>(null);
+  const [depth, setDepth] = useState(1);
+  const [briefs, setBriefs] = useState(cache);
+  const [failed, setFailed] = useState<readonly string[]>([]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -39,39 +41,52 @@ export function useNews(todayKey: string) {
     return () => document.removeEventListener("visibilitychange", refresh);
   }, []);
 
-  const selectedDate = chosen ?? todayKey;
-  const count = days.status === "ready" ? days.value.find((day) => day.date === selectedDate)?.count ?? 0 : 0;
-  const available = count > 0;
-  // A morning that gains stories later is loaded again.
-  const briefKey = `${selectedDate}:${count}`;
+  const list = days.status === "ready" ? days.value : [];
+  const shown = list.slice(0, depth);
+  // The counts are part of the key: a morning that gains stories later is read again.
+  const wanted = shown.map((day) => `${day.date}:${day.count}`).join(",");
 
   useEffect(() => {
-    if (!available || briefs.has(briefKey)) return;
+    if (!wanted) return;
     const controller = new AbortController();
-    readJson(`/api/news/${selectedDate}`, controller.signal)
-      .then((value) => {
-        const parsed = parseNewsBrief(value);
-        if (!parsed) throw new Error("Unreadable news");
-        // The list can be a minute ahead of the stories, so a short answer is not kept for good.
-        if (parsed.items.length + 1 >= count) briefs.set(briefKey, parsed);
-        setBrief({ key: briefKey, state: { status: "ready", value: parsed } });
-      })
-      .catch(() => { if (!controller.signal.aborted) setBrief({ key: briefKey, state: { status: "error" } }); });
+    for (const entry of wanted.split(",")) {
+      const [date, count] = entry.split(":");
+      // The list can be a minute ahead of the stories, so a short answer is asked for again next time.
+      if (cache[date] && cache[date].items.length + 1 >= Number(count)) continue;
+      readJson(`/api/news/${date}`, controller.signal)
+        .then((value) => {
+          const brief = parseNewsBrief(value);
+          if (!brief) throw new Error("Unreadable news");
+          cache = { ...cache, [date]: brief };
+          setBriefs(cache);
+          setFailed((current) => current.filter((other) => other !== date));
+        })
+        .catch(() => { if (!controller.signal.aborted) setFailed((current) => [...current.filter((other) => other !== date), date]); });
+    }
     return () => controller.abort();
-  }, [attempt, available, briefKey, count, selectedDate]);
+  }, [attempt, wanted]);
 
   const retry = useCallback(() => {
     setDays((current) => (current.status === "error" ? { status: "loading" } : current));
-    setBrief(null);
+    setFailed([]);
     setAttempt((value) => value + 1);
   }, []);
+  const loadOlder = useCallback(() => setDepth((value) => value + 1), []);
 
-  let selected: Loaded<NewsBrief | null>;
-  const cached = briefs.get(briefKey);
-  if (days.status !== "ready") selected = days;
-  else if (!available) selected = { status: "ready", value: null };
-  else if (cached) selected = { status: "ready", value: cached };
-  else selected = brief?.key === briefKey ? brief.state : { status: "loading" };
+  // A morning keeps its old stories on screen while a longer version of it is on the way.
+  const mornings = shown.flatMap((day) => briefs[day.date] ?? []);
+  const missing = shown.filter((day) => !briefs[day.date]);
+  const reading: "ready" | "error" | "loading" = missing.length === 0 ? "ready" : missing.some((day) => failed.includes(day.date)) ? "error" : "loading";
 
-  return { days: days.status === "ready" ? days.value : [], selectedDate, selected, select: setChosen, retry };
+  const older: "loading" | "error" | "more" | "end" = reading !== "ready" ? reading : depth < list.length ? "more" : "end";
+
+  return {
+    /** For the page as a whole. Ready without mornings means no news was ever written. */
+    status: days.status !== "ready" ? days.status : mornings.length ? "ready" : reading,
+    mornings,
+    /** For what comes after the last morning on screen. */
+    older,
+    loadOlder,
+    retry,
+  };
 }

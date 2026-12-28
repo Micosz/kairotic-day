@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Check, Settings2 } from "lucide-react";
 import { formatDate, formatNumber, interpolate, type Locale, type TranslationMessages } from "@/i18n";
 import { courseTabLabel } from "@/features/courses/course-stationery";
@@ -14,10 +14,12 @@ import { Brand } from "./brand";
 import { LanguageSwitcher } from "./language-switcher";
 import { LoadingSkeleton } from "./loading-skeleton";
 import { NewsEnvelope, NewsLetter } from "./news-envelope";
+import { NewsMore } from "./news-more";
 import { NewsStory } from "./news-story";
 
 const SOON_DAYS = 7;
 const TASK_LIMIT = 6;
+const LOOK_BACK_DAYS = 3;
 
 interface TodayPanelProps {
   tasks: readonly Task[];
@@ -45,33 +47,39 @@ export function TodayPanel({
   const todayKey = toDateKey(now);
   const news = useNews(todayKey);
   const [opened, setOpened] = useState<{ category: NewsCategory; origin: HTMLElement } | null>(null);
-  const daysRef = useRef<HTMLDivElement>(null);
   const savedUrls = useMemo(() => linkedNewsUrls(tasks), [tasks]);
   const soon = useMemo(() => {
     const lastDay = addDaysToKey(todayKey, SOON_DAYS);
     return sortTasks(tasks.filter((task) => !task.completed && task.dueDate <= lastDay));
   }, [tasks, todayKey]);
 
-  const brief = news.selected.status === "ready" ? news.selected.value : null;
-  const isToday = news.selectedDate === todayKey;
-  const latest = news.days.find((day) => day.date !== news.selectedDate);
-  // Oldest to newest, with today always at the end even before its news arrives.
-  const days = [...news.days.filter((day) => day.date < todayKey)].reverse();
-  const todayCount = news.days.find((day) => day.date === todayKey)?.count ?? 0;
-  const categories = NEWS_CATEGORIES.filter((option) => brief?.items.some((item) => item.category === option));
-  const envelopes = categories.map((category) => {
-    const letters = brief?.items.filter((item) => item.category === category) ?? [];
-    return { letters, category, name: copy[category], count: interpolate(copy.stories, { count: formatNumber(letters.length, locale) }), headline: letters[0].title };
-  });
+  const brief = news.mornings.at(0);
+  const envelopes = useMemo(() => {
+    const seen = new Set<string>();
+    // The newest top story has its own place on the page. Older ones go into their envelope.
+    const mornings = news.mornings.map(({ date, lead, items }, index) => ({
+      date,
+      items: (index === 0 ? items : [lead, ...items]).filter((item) => item.url !== news.mornings[0].lead.url && !seen.has(item.url) && seen.add(item.url)),
+    }));
+    return NEWS_CATEGORIES.flatMap((category) => {
+      const letters = mornings.map(({ date, items }) => ({ date, items: items.filter((item) => item.category === category) })).filter(({ items }) => items.length);
+      return letters.length ? { category, letters, name: copy[category], count: interpolate(copy.stories, { count: formatNumber(letters[0].items.length, locale) }), headline: letters[0].items[0].title } : [];
+    });
+  }, [copy, locale, news.mornings]);
   const letter = opened && envelopes.find((envelope) => envelope.category === opened.category);
 
-  useEffect(() => {
-    const strip = daysRef.current;
-    const pressed = strip?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (strip && pressed) strip.scrollLeft = pressed.offsetLeft - strip.clientWidth + pressed.offsetWidth + 8;
-  }, [days.length, news.selectedDate]);
+  // A topic that is quiet this morning still gets an envelope, from the mornings just before.
+  const { older, loadOlder } = news;
+  const lookBack = older === "more" && envelopes.length < NEWS_CATEGORIES.length && news.mornings.length < LOOK_BACK_DAYS;
+  useEffect(() => { if (lookBack) loadOlder(); }, [loadOlder, lookBack]);
 
   const storyProps = { todayKey, locale, messages, onConvert };
+
+  function dayLabel(date: string) {
+    if (date === todayKey) return copy.today;
+    if (date === addDaysToKey(todayKey, -1)) return copy.yesterday;
+    return formatDate(fromDateKey(date), locale, { weekday: "long", day: "numeric", month: "short" });
+  }
 
   function dueLabel(task: Task) {
     const day = task.dueDate < todayKey ? `${copy.overdue} ${formatCompactDate(task.dueDate, locale)}`
@@ -94,38 +102,27 @@ export function TodayPanel({
       </div>
 
       {/* Without news to read, a phone shows the tasks first. */}
-      <div className="today-grid" data-tasks-first={(news.selected.status === "ready" && !brief) || undefined}>
+      <div className="today-grid" data-tasks-first={(news.status === "ready" && !brief) || undefined}>
         <section className="today-news" aria-labelledby="today-news-heading">
           <header className="today-news__header">
             <div>
-              <time dateTime={news.selectedDate}>{formatDate(fromDateKey(news.selectedDate), locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</time>
-              <h1 id="today-news-heading"><span>{isToday ? copy.newsToday : copy.newsPast}</span></h1>
+              <time dateTime={brief?.date ?? todayKey}>{formatDate(fromDateKey(brief?.date ?? todayKey), locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</time>
+              <h1 id="today-news-heading"><span>{!brief || brief.date === todayKey ? copy.newsToday : copy.newsLatest}</span></h1>
             </div>
             {brief && <a className="today-jump" href="#today-tasks">
               {soon.length ? interpolate(copy.dueSoon, { count: formatNumber(soon.length, locale) }) : copy.skipToTasks}
             </a>}
-            {days.length > 0 && <div ref={daysRef} className="today-days" role="group" aria-label={copy.chooseDay}>
-              {[...days, { date: todayKey, count: todayCount }].map((day) => (
-                <button key={day.date} type="button" aria-pressed={day.date === news.selectedDate} onClick={() => news.select(day.date === todayKey ? null : day.date)}>
-                  <strong>{day.date === todayKey ? copy.today : formatDate(fromDateKey(day.date), locale, { day: "numeric", month: "short" })}</strong>
-                  <span className="sr-only"> {day.count ? interpolate(copy.stories, { count: formatNumber(day.count, locale) }) : copy.noStories}</span>
-                </button>
-              ))}
-            </div>}
           </header>
 
-          {news.selected.status === "loading" && <div className="today-loading" role="status">
+          {news.status === "loading" && <div className="today-loading" role="status">
             <span className="sr-only">{copy.loading}</span><i /><i /><i /><i />
           </div>}
-          {news.selected.status === "error" && <div className="today-state" role="alert">
+          {news.status === "error" && <div className="today-state" role="alert">
             <h2>{copy.errorTitle}</h2><p>{copy.errorDescription}</p>
             <button type="button" className="today-button" onClick={news.retry}>{messages.common.retry}</button>
           </div>}
-          {news.selected.status === "ready" && !brief && <div className="today-state">
-            <h2>{latest ? copy.emptyTitle : copy.neverTitle}</h2><p>{latest ? copy.emptyDescription : copy.neverDescription}</p>
-            {latest && <button type="button" className="notebook-primary" onClick={() => news.select(latest.date)}>
-              {interpolate(copy.openLatest, { date: formatDate(fromDateKey(latest.date), locale, { day: "numeric", month: "short" }) })}
-            </button>}
+          {news.status === "ready" && !brief && <div className="today-state">
+            <h2>{copy.neverTitle}</h2><p>{copy.neverDescription}</p>
           </div>}
 
           {brief && <>
@@ -171,9 +168,13 @@ export function TodayPanel({
 
       {opened && letter && <NewsLetter key={letter.category} category={letter.category} name={letter.name} count={letter.count} headline={letter.headline}
         origin={opened.origin} closeLabel={copy.closeLetter} onClosed={() => setOpened(null)}>
-        <ul className="letter__stories">
-          {letter.letters.map((item) => <li key={item.url}><NewsStory {...storyProps} item={item} converted={savedUrls.has(item.url)} /></li>)}
-        </ul>
+        {letter.letters.map(({ date, items }) => (
+          <section key={date} className="letter__day">
+            <h3><time dateTime={date}>{dayLabel(date)}</time> <span>{interpolate(copy.stories, { count: formatNumber(items.length, locale) })}</span></h3>
+            <ul>{items.map((item) => <li key={item.url}><NewsStory {...storyProps} item={item} converted={savedUrls.has(item.url)} /></li>)}</ul>
+          </section>
+        ))}
+        <NewsMore state={older} step={news.mornings.length} onMore={loadOlder} onRetry={news.retry} messages={messages} />
       </NewsLetter>}
     </div>
   );
