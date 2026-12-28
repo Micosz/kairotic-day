@@ -28,6 +28,8 @@ export interface NewsBrief {
   items: NewsItem[];
   /** One line about what to watch next. */
   watch: string;
+  /** The words came first; the pictures are still being looked up. */
+  picturesPending?: boolean;
 }
 
 export interface NewsDay {

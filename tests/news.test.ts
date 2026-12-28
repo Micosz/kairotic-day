@@ -5,6 +5,9 @@ import { findPreviewImage, isPublicPage } from "@/features/news/news-preview";
 import { linkedNewsUrls, newsTaskDraft } from "@/features/news/news-task";
 import { validateTaskForm } from "@/features/tasks/task-validation";
 
+vi.mock("next/cache", () => ({ unstable_cache: (read: unknown) => read }));
+vi.mock("next/server", () => ({ after: (task: () => unknown) => void task() }));
+
 const story = { category: "tech", title: "Next.js ออกแพตช์", summary: "เร็วขึ้น", source: "Blog", url: "https://example.com/a" };
 const hackathon = {
   ...story, category: "event", title: "เปิดรับ Hackathon", url: "https://example.com/hack",
@@ -80,5 +83,17 @@ describe("the list of mornings", () => {
     expect((await response.json()).days[0]).toEqual({ date: "2026-12-28", count: 41 });
     expect(source.mock.lastCall?.[1].cache).toBe("no-store");
     expect(response.headers.get("cache-control")).not.toContain("stale");
+  });
+
+  it.each([[0, "https://example.com/pic.jpg", undefined], [1_000, null, true]])("brings the newest morning along without waiting for slow pictures (%i ms)", async (delay, image, picturesPending) => {
+    vi.stubGlobal("fetch", async (url: string) => {
+      if (url.endsWith("/index.json")) return Response.json({ days: [{ date: "2026-12-28", count: 1 }] });
+      if (url.endsWith("/days/2026-12-28.json")) return Response.json({ date: "2026-12-28", lead: story });
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      return Object.defineProperty(new Response(`<meta property="og:image" content="https://example.com/pic.jpg"></head>`), "url", { value: url });
+    });
+    const { latest } = await (await getDays()).json();
+    expect(latest).toMatchObject({ date: "2026-12-28", lead: { title: story.title, image } });
+    expect(latest.picturesPending).toBe(picturesPending);
   });
 });

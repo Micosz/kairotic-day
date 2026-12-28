@@ -27,7 +27,6 @@ html[data-theme="dark"] { color-scheme: dark; }
   color: var(--ink); background: var(--paper);
   font-family: var(--font-geist-sans), var(--font-thai), "Noto Sans Thai", Thonburi, "Leelawadee UI", Tahoma, system-ui, sans-serif;
 }
-.app-canvas::before, .app-canvas::after { content: none; }
 .app-canvas :focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
 .app-canvas ::selection { color: var(--ink); background: var(--wash); }
 .app-canvas button:not(:disabled) { cursor: pointer; }

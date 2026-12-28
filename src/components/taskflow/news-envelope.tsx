@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useReducedMotion } from "motion/react";
 import { Landmark, Laptop, TrendingUp, Trophy, X } from "lucide-react";
@@ -53,10 +53,19 @@ function Flap({ category, name, count }: Omit<EnvelopeText, "headline">) {
   );
 }
 
+/** The envelope leans towards the mouse. The angles are used in today.css. */
+function lean(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== "mouse") return;
+  const { style, offsetWidth, offsetHeight } = event.currentTarget;
+  const box = event.currentTarget.getBoundingClientRect();
+  style.setProperty("--lean-y", `${((event.clientX - box.x) / offsetWidth - 0.5) * 16}deg`);
+  style.setProperty("--lean-x", `${((event.clientY - box.y) / offsetHeight - 0.5) * -14}deg`);
+}
+
 /** A sealed envelope on the desk with its first headline written on the front. */
 export function NewsEnvelope({ label, onOpen, ...text }: EnvelopeText & { label: string; onOpen: (envelope: HTMLElement) => void }) {
   return (
-    <button type="button" className="news-envelope" data-category={text.category} aria-haspopup="dialog" aria-label={label}
+    <button type="button" className="news-envelope" data-category={text.category} aria-haspopup="dialog" aria-label={label} onPointerMove={lean}
       onClick={(event) => { const envelope = event.currentTarget.querySelector<HTMLElement>(".envelope"); if (envelope) onOpen(envelope); }}>
       <span className="envelope">
         <span className="envelope__layer"><Rear /></span>

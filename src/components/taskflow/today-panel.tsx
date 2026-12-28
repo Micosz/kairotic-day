@@ -16,6 +16,7 @@ import { LoadingSkeleton } from "./loading-skeleton";
 import { NewsEnvelope, NewsLetter } from "./news-envelope";
 import { NewsMore } from "./news-more";
 import { NewsStory } from "./news-story";
+import { TodaySky } from "./today-sky";
 
 const SOON_DAYS = 7;
 const TASK_LIMIT = 6;
@@ -39,6 +40,23 @@ interface TodayPanelProps {
   onSettings: () => void;
 }
 
+function LoadingNews({ label }: { label: string }) {
+  return <div className="today-loading" role="status"><span className="sr-only">{label}</span><i /><i /><i /><i /></div>;
+}
+
+/** The page before the scripts have run. It is part of the HTML, so the sky is the first thing painted. */
+export function TodayPlaceholder({ messages }: { messages: TranslationMessages }) {
+  return (
+    <div className="today-page">
+      <TodaySky hour={8} ready={false} paused />
+      <div className="safe-top h-[2.875rem] lg:hidden" />
+      <div className="today-grid">
+        <div className="today-news"><div className="today-news__header" /><LoadingNews label={messages.todayPage.loading} /></div>
+      </div>
+    </div>
+  );
+}
+
 export function TodayPanel({
   tasks, tasksStatus, now, locale, messages, busyTaskId, quickEntry,
   onConvert, onOpen, onToggle, onAllTasks, onRetryTasks, onLocaleChange, onSettings,
@@ -57,12 +75,12 @@ export function TodayPanel({
   const envelopes = useMemo(() => {
     const seen = new Set<string>();
     // The newest top story has its own place on the page. Older ones go into their envelope.
-    const mornings = news.mornings.map(({ date, lead, items }, index) => ({
-      date,
+    const mornings = news.mornings.map(({ date, lead, items, picturesPending }, index) => ({
+      date, picturesPending,
       items: (index === 0 ? items : [lead, ...items]).filter((item) => item.url !== news.mornings[0].lead.url && !seen.has(item.url) && seen.add(item.url)),
     }));
     return NEWS_CATEGORIES.flatMap((category) => {
-      const letters = mornings.map(({ date, items }) => ({ date, items: items.filter((item) => item.category === category) })).filter(({ items }) => items.length);
+      const letters = mornings.map(({ date, items, picturesPending }) => ({ date, picturesPending, items: items.filter((item) => item.category === category) })).filter(({ items }) => items.length);
       return letters.length ? { category, letters, name: copy[category], count: interpolate(copy.stories, { count: formatNumber(letters[0].items.length, locale) }), headline: letters[0].items[0].title } : [];
     });
   }, [copy, locale, news.mornings]);
@@ -91,6 +109,7 @@ export function TodayPanel({
 
   return (
     <div className="today-page">
+      <TodaySky hour={now.getHours()} ready={brief !== undefined} paused={opened !== null} />
       <div className="safe-top flex items-center justify-between gap-3 lg:hidden">
         <Brand messages={messages} compact />
         <div className="flex items-center gap-2">
@@ -114,9 +133,7 @@ export function TodayPanel({
             </a>}
           </header>
 
-          {news.status === "loading" && <div className="today-loading" role="status">
-            <span className="sr-only">{copy.loading}</span><i /><i /><i /><i />
-          </div>}
+          {news.status === "loading" && <LoadingNews label={copy.loading} />}
           {news.status === "error" && <div className="today-state" role="alert">
             <h2>{copy.errorTitle}</h2><p>{copy.errorDescription}</p>
             <button type="button" className="today-button" onClick={news.retry}>{messages.common.retry}</button>
@@ -126,7 +143,7 @@ export function TodayPanel({
           </div>}
 
           {brief && <>
-            <NewsStory key={brief.lead.url} {...storyProps} lead item={brief.lead} converted={savedUrls.has(brief.lead.url)} />
+            <NewsStory key={brief.lead.url} {...storyProps} lead item={brief.lead} picturePending={brief.picturesPending} converted={savedUrls.has(brief.lead.url)} />
             {envelopes.length > 0 && <div className="today-mail" role="group" aria-label={copy.filter}>
               {envelopes.map(({ category, name, count, headline }) => (
                 <NewsEnvelope key={category} {...{ category, name, count, headline }} label={interpolate(copy.openEnvelope, { topic: name, count, headline })}
@@ -168,10 +185,10 @@ export function TodayPanel({
 
       {opened && letter && <NewsLetter key={letter.category} category={letter.category} name={letter.name} count={letter.count} headline={letter.headline}
         origin={opened.origin} closeLabel={copy.closeLetter} onClosed={() => setOpened(null)}>
-        {letter.letters.map(({ date, items }) => (
+        {letter.letters.map(({ date, items, picturesPending }) => (
           <section key={date} className="letter__day">
             <h3><time dateTime={date}>{dayLabel(date)}</time> <span>{interpolate(copy.stories, { count: formatNumber(items.length, locale) })}</span></h3>
-            <ul>{items.map((item) => <li key={item.url}><NewsStory {...storyProps} item={item} converted={savedUrls.has(item.url)} /></li>)}</ul>
+            <ul>{items.map((item) => <li key={item.url}><NewsStory {...storyProps} item={item} picturePending={picturesPending} converted={savedUrls.has(item.url)} /></li>)}</ul>
           </section>
         ))}
         <NewsMore state={older} step={news.mornings.length} onMore={loadOlder} onRetry={news.retry} messages={messages} />

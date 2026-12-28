@@ -1,10 +1,10 @@
-import { getNewsDays, NEWS_CACHE_CONTROL } from "@/features/news/news-server";
+import { getLatestNews, NEWS_CACHE_CONTROL } from "@/features/news/news-server";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    return Response.json({ days: await getNewsDays() }, {
+    return Response.json(await getLatestNews(), {
       headers: { "cache-control": NEWS_CACHE_CONTROL },
     });
   } catch {

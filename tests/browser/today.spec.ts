@@ -96,3 +96,29 @@ test("without any news a phone leads with tasks", async ({ page }) => {
   const [tasks, news] = await Promise.all([page.locator("#today-tasks").boundingBox(), page.locator(".today-news").boundingBox()]);
   expect(tasks!.y).toBeLessThan(news!.y);
 });
+
+test("the words show before the pictures, which join when they are found", async ({ page }) => {
+  let release = () => {};
+  const found = new Promise<void>((resolve) => { release = resolve; });
+  await open(page, []);
+  const latest = briefs["2026-12-27"] as { lead: object };
+  const pixel = "https://news.example.com/pic.png";
+  await page.route("**/api/news", (route) => route.fulfill({ json: { days: [{ date: "2026-12-27", count: 4 }], latest: { ...latest, picturesPending: true } } }));
+  await page.route("**/api/news/2026-12-27", async (route) => { await found; await route.fulfill({ json: { ...latest, lead: { ...latest.lead, image: pixel } } }); });
+  await page.route(pixel, (route) => route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675"/>' }));
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "เปิดรับ Hackathon" })).toBeVisible();
+  await expect(page.locator(".news-lead .news-picture > *")).toHaveCount(0);
+  const before = await page.locator(".news-lead").boundingBox();
+  release();
+  await expect(page.locator(".news-lead img")).toHaveAttribute("src", pixel);
+  expect(await page.locator(".news-lead").boundingBox()).toEqual(before);
+});
+
+test("someone who asked for less motion gets the drawn letters instead of the 3D ones", async ({ page }) => {
+  await open(page, ["2026-12-27"]);
+  await expect(page.getByRole("heading", { name: "เปิดรับ Hackathon" })).toBeVisible();
+  await page.waitForTimeout(600);
+  await expect(page.locator(".today-sky")).not.toHaveAttribute("data-flying");
+  await expect(page.locator(".today-sky__letters")).toHaveCSS("opacity", "1");
+});
