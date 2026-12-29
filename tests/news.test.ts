@@ -1,4 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { NextRequest } from "next/server";
+import sharp from "sharp";
+import { GET as getPicture } from "@/app/api/news/[date]/picture/route";
 import { GET as getDays } from "@/app/api/news/route";
 import { parseNewsBrief, parseNewsDays } from "@/features/news/news-format";
 import { findPreviewImage, isPublicPage } from "@/features/news/news-preview";
@@ -6,7 +9,7 @@ import { linkedNewsUrls, newsTaskDraft } from "@/features/news/news-task";
 import { validateTaskForm } from "@/features/tasks/task-validation";
 
 vi.mock("next/cache", () => ({ unstable_cache: (read: unknown) => read }));
-vi.mock("next/server", () => ({ after: (task: () => unknown) => void task() }));
+vi.mock("next/server", async (original) => ({ ...await original<object>(), after: (task: () => unknown) => void task() }));
 
 const story = { category: "tech", title: "Next.js ออกแพตช์", summary: "เร็วขึ้น", source: "Blog", url: "https://example.com/a" };
 const hackathon = {
@@ -85,15 +88,45 @@ describe("the list of mornings", () => {
     expect(response.headers.get("cache-control")).not.toContain("stale");
   });
 
-  it.each([[0, "https://example.com/pic.jpg", undefined], [1_000, null, true]])("brings the newest morning along without waiting for slow pictures (%i ms)", async (delay, image, picturesPending) => {
+  it("brings the newest morning along without waiting for pictures", async () => {
     vi.stubGlobal("fetch", async (url: string) => {
       if (url.endsWith("/index.json")) return Response.json({ days: [{ date: "2026-12-28", count: 1 }] });
       if (url.endsWith("/days/2026-12-28.json")) return Response.json({ date: "2026-12-28", lead: story });
-      await new Promise((resolve) => setTimeout(resolve, delay));
-      return Object.defineProperty(new Response(`<meta property="og:image" content="https://example.com/pic.jpg"></head>`), "url", { value: url });
+      return new Promise(() => {});
     });
-    const { latest } = await (await getDays()).json();
-    expect(latest).toMatchObject({ date: "2026-12-28", lead: { title: story.title, image } });
-    expect(latest.picturesPending).toBe(picturesPending);
+    expect((await (await getDays()).json()).latest).toMatchObject({ date: "2026-12-28", lead: { title: story.title } });
+  });
+});
+
+describe("the picture of a story", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const ask = (query: string) => getPicture(new NextRequest(`https://taskflow.test/api/news/2026-12-28/picture?${query}`), { params: Promise.resolve({ date: "2026-12-28" }) });
+  const site = (picture: () => Response) => vi.fn(async (url: string) => {
+    if (url.endsWith("/days/2026-12-28.json")) return Response.json({ date: "2026-12-28", lead: story });
+    const response = url === "https://example.com/pic.png" ? picture() : new Response(`<meta property="og:image" content="https://example.com/pic.png"></head>`);
+    return Object.defineProperty(response, "url", { value: url });
+  });
+
+  it("is shrunk to its place on the page", async () => {
+    const large = await sharp({ create: { width: 2400, height: 1260, channels: 3, background: "#386b9b" } }).png().toBuffer();
+    vi.stubGlobal("fetch", site(() => new Response(new Uint8Array(large), { headers: { "content-type": "image/png" } })));
+    for (const [query, width] of [["", 416], ["lead&", 1080]] as const) {
+      const response = await ask(`${query}story=${encodeURIComponent(story.url)}`);
+      expect(await sharp(await response.arrayBuffer()).metadata()).toMatchObject({ format: "webp", width });
+      expect(response.headers.get("cache-control")).toContain("immutable");
+    }
+  });
+
+  it("comes straight from the source when the server is turned away", async () => {
+    vi.stubGlobal("fetch", site(() => new Response(null, { status: 403 })));
+    const response = await ask(`story=${encodeURIComponent(story.url)}`);
+    expect([response.status, response.headers.get("location")]).toEqual([302, "https://example.com/pic.png"]);
+  });
+
+  it("is never fetched for an address outside the morning's file", async () => {
+    const source = site(() => new Response(null));
+    vi.stubGlobal("fetch", source);
+    expect((await ask(`story=${encodeURIComponent("https://example.com/other")}`)).status).toBe(404);
+    expect(source).toHaveBeenCalledTimes(1);
   });
 });

@@ -16,7 +16,7 @@ export interface NewsItem {
   summary: string;
   source: string;
   url: string;
-  /** Preview picture published by the source, found by the server. */
+  /** Only when the news file names one. Otherwise the server finds the source's own preview picture. */
   image: string | null;
   task: NewsTaskHint | null;
 }
@@ -28,8 +28,6 @@ export interface NewsBrief {
   items: NewsItem[];
   /** One line about what to watch next. */
   watch: string;
-  /** The words came first; the pictures are still being looked up. */
-  picturesPending?: boolean;
 }
 
 export interface NewsDay {

@@ -19,6 +19,7 @@ async function open(page: Page, dates: string[], now = "2026-12-27T08:30:00+07:0
     const { hostname, pathname } = new URL(route.request().url());
     if (hostname !== "127.0.0.1") return route.abort();
     if (pathname === "/api/news") return route.fulfill({ json: { days: dates.map((date) => ({ date, count: 1 })) } });
+    if (pathname.endsWith("/picture")) return route.fulfill({ status: 404 });
     if (pathname.startsWith("/api/news/")) return route.fulfill({ json: briefs[pathname.split("/").pop()!] });
     return route.continue();
   });
@@ -97,21 +98,23 @@ test("without any news a phone leads with tasks", async ({ page }) => {
   expect(tasks!.y).toBeLessThan(news!.y);
 });
 
-test("the words show before the pictures, which join when they are found", async ({ page }) => {
+test("the words show before the pictures, and a letter's first pictures come early", async ({ page }) => {
   let release = () => {};
   const found = new Promise<void>((resolve) => { release = resolve; });
+  const asked: string[] = [];
   await open(page, []);
-  const latest = briefs["2026-12-27"] as { lead: object };
-  const pixel = "https://news.example.com/pic.png";
-  await page.route("**/api/news", (route) => route.fulfill({ json: { days: [{ date: "2026-12-27", count: 4 }], latest: { ...latest, picturesPending: true } } }));
-  await page.route("**/api/news/2026-12-27", async (route) => { await found; await route.fulfill({ json: { ...latest, lead: { ...latest.lead, image: pixel } } }); });
-  await page.route(pixel, (route) => route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675"/>' }));
+  await page.route("**/api/news", (route) => route.fulfill({ json: { days: [{ date: "2026-12-27", count: 4 }], latest: briefs["2026-12-27"] } }));
+  await page.route("**/api/news/2026-12-27/picture?*", async (route) => {
+    asked.push(new URL(route.request().url()).searchParams.get("story")!);
+    await found;
+    await route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675"/>' });
+  });
   await page.reload();
   await expect(page.getByRole("heading", { name: "เปิดรับ Hackathon" })).toBeVisible();
-  await expect(page.locator(".news-lead .news-picture > *")).toHaveCount(0);
+  await expect.poll(() => new Set(asked).size).toBe(4);
   const before = await page.locator(".news-lead").boundingBox();
   release();
-  await expect(page.locator(".news-lead img")).toHaveAttribute("src", pixel);
+  await expect.poll(() => page.locator(".news-lead img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1200);
   expect(await page.locator(".news-lead").boundingBox()).toEqual(before);
 });
 

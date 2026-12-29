@@ -59,7 +59,12 @@ export function parseNewsBrief(value: unknown): NewsBrief | null {
     .filter((item) => item !== null);
   const unique = stories.filter((item, index) => stories.findIndex((other) => other.url === item.url) === index);
   const [lead, ...items] = unique;
-  return lead ? { date, lead, items, watch: text(value.watch, 300), ...(value.picturesPending === true && { picturesPending: true }) } : null;
+  return lead ? { date, lead, items, watch: text(value.watch, 300) } : null;
+}
+
+/** Where the page gets a story's picture. The server answers 404 when the source has none. */
+export function newsPictureUrl(date: string, item: NewsItem, lead = false): string {
+  return `/api/news/${date}/picture?${lead ? "lead&" : ""}story=${encodeURIComponent(item.url)}`;
 }
 
 /** The newest morning that comes along with the list. */
