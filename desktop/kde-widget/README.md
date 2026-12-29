@@ -1,11 +1,11 @@
-# TaskFlow KDE widget
+# Kairotic Day KDE widget
 
 A Plasma 6 widget for the desktop or panel, backed by a small Python companion.
 No Electron, npm server, additional Python packages, or sudo required.
 
 ## Install on Fedora KDE / Plasma 6
 
-From the TaskFlow checkout, with the same public Supabase configuration as the web app in `.env.local`:
+From the Kairotic Day checkout, with the same public Supabase configuration as the web app in `.env.local`:
 
 ```bash
 python3 desktop/kde-widget/install.py --web-url https://taskflow-ruddy-one.vercel.app/
@@ -16,8 +16,8 @@ The installer reads only public Supabase URL/publishable key (legacy anon key al
 It never executes `.env.local` as a shell script. Environment variables can also supply these values.
 Do not supply a service-role or secret key.
 
-Right-click the desktop or panel → **Add Widgets** → search **TaskFlow** → add it.
-Sign in inside the widget with your existing TaskFlow email/password. Accounts must already
+Right-click the desktop or panel → **Add Widgets** → search **Kairotic Day** → add it.
+Sign in inside the widget with your existing Kairotic Day email/password. Accounts must already
 exist; create/confirm them on the website. The widget has its own session; the website can stay closed.
 Guest browser tasks are not accessible here: move them to your cloud account through the web app first.
 
@@ -41,7 +41,7 @@ plasmawindowed com.github.micosz.taskflow
   Date-only tasks are due at 23:59:59 local time, matching the web app. After sleep, deadlines
   missed by up to five minutes can still notify; older overdue tasks only appear in the list.
   The computer must be awake, connected, and signed in; KDE Do Not Disturb can suppress banners.
-- **Open web** opens your configured TaskFlow homepage to view/edit full details.
+- **Open web** opens your configured Kairotic Day homepage to view/edit full details.
 - Sign out in settings to erase the widget's local session, tasks, and reminder history.
   Website/mobile sessions are independent.
 
@@ -52,7 +52,7 @@ After a QML update, log out/in or restart `plasma-plasmashell.service` to clear 
 
 ## Appearance
 
-The widget follows TaskFlow's sage palette and wordmark, with clear task/category/deadline
+The widget follows Kairotic Day's sage palette and wordmark, with clear task/category/deadline
 hierarchy and an outlined completion button. The settings button contains language,
 System/Dark/Light theme, frosted-background, and reduced-motion preferences. These are
 stored per widget, alongside your existing website URL and filter selection.
@@ -120,7 +120,7 @@ do not establish deployed Supabase behavior.
 
 ## Separate calendar widget
 
-The installer also registers **TaskFlow Calendar** (`com.github.micosz.taskflow.calendar`).
+The installer also registers **Kairotic Day Calendar** (`com.github.micosz.taskflow.calendar`).
 Add it through KDE's Add Widgets menu. It shares the existing loopback companion,
 login, offline cache, and 30-second refresh; no extra service or browser is needed.
 
@@ -133,7 +133,7 @@ by the existing uninstall command.
 
 ## Undated Todo widget
 
-Add **TaskFlow Todo** from Plasma's Add Widgets menu. It shares the companion and
+Add **Kairotic Day Todo** from Plasma's Add Widgets menu. It shares the companion and
 account with the other widgets, uses the frosted background, and syncs the web
 Todo table every 30 seconds. Add reminders without dates, check them off, and use
 Show completed to reopen them. Editing and deletion remain available on the web.

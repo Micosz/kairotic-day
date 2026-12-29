@@ -8,7 +8,7 @@ To prepare a Supabase project:
 2. Copy `.env.example` to `.env.local` and add the project URL plus a publishable key.
 3. Apply every file in `supabase/migrations/` in filename order: tasks, task-import keys, Saved Courses, undated Todo, then calendar event types. The Todo migration depends on the task timestamp function.
 4. In Supabase Realtime settings, disable **Allow public access** so private channels must pass authorization.
-5. In Auth URL Configuration, add the local and deployed TaskFlow URLs to the allowed redirect URLs and set the production Site URL.
+5. In Auth URL Configuration, add the local and deployed Kairotic Day URLs to the allowed redirect URLs and set the production Site URL.
 6. Configure email confirmation according to the sign-up behavior you want.
 
 The app verifies restored users with `auth.getUser()`, listens for auth state changes, and subscribes signed-in users to `taskflow:tasks:<user-id>`. No service-role key belongs in this browser application.
@@ -31,22 +31,22 @@ For Vercel, add the same two public variables under **Project Settings → Envir
 
 ## Authentication and storage behavior
 
-- **Guest:** TaskFlow uses `LocalTaskRepository` and `LocalCourseRepository`; tasks and Saved Courses remain in that browser's `localStorage`.
-- **Signed in:** TaskFlow uses the Supabase task and course repositories; RLS associates and returns only the authenticated user's rows.
-- **Session restore:** Supabase persists and refreshes the browser session. TaskFlow verifies the restored user before selecting cloud storage.
+- **Guest:** Kairotic Day uses `LocalTaskRepository` and `LocalCourseRepository`; tasks and Saved Courses remain in that browser's `localStorage`.
+- **Signed in:** Kairotic Day uses the Supabase task and course repositories; RLS associates and returns only the authenticated user's rows.
+- **Session restore:** Supabase persists and refreshes the browser session. Kairotic Day verifies the restored user before selecting cloud storage.
 - **Sign out/user change:** the current task snapshot is cleared before the next repository loads, and the previous Realtime subscription is removed.
 
-To create a test account, use **Settings → Account → Sign in**, switch to **Create account**, and submit an email/password. If email confirmation is enabled, follow the emailed link, then return to TaskFlow and sign in with your password. TaskFlow ignores sessions supplied in redirect URLs. Existing Supabase dashboard users can sign in directly.
+To create a test account, use **Settings → Account → Sign in**, switch to **Create account**, and submit an email/password. If email confirmation is enabled, follow the emailed link, then return to Kairotic Day and sign in with your password. Kairotic Day ignores sessions supplied in redirect URLs. Existing Supabase dashboard users can sign in directly.
 
 ## Local-to-cloud migration
 
-After sign-in, TaskFlow checks for actual local persisted tasks and Saved Courses. If either exists, one coherent dialog offers three explicit choices: move the local workspace to cloud, keep it on the device, or decide later.
+After sign-in, Kairotic Day checks for actual local persisted tasks and Saved Courses. If either exists, one coherent dialog offers three explicit choices: move the local workspace to cloud, keep it on the device, or decide later.
 
-Migration imports and verifies both data sets before clearing local storage. Task retries use the unique `(user_id, migration_key)` constraint; courses use the case-insensitive `(user_id, dedupe_key)` constraint. If a cloud import fails, neither local source is cleared. If local clearing fails, TaskFlow restores both snapshots on a best-effort basis so the migration remains safely retryable.
+Migration imports and verifies both data sets before clearing local storage. Task retries use the unique `(user_id, migration_key)` constraint; courses use the case-insensitive `(user_id, dedupe_key)` constraint. If a cloud import fails, neither local source is cleared. If local clearing fails, Kairotic Day restores both snapshots on a best-effort basis so the migration remains safely retryable.
 
 An identical course already present in the cloud is treated as safely migrated. If the same normalized code exists with different course details, migration stops and keeps the local workspace intact instead of silently overwriting either version.
 
-Choosing **Keep on this device** remembers the task-set fingerprint for that account. If local tasks later change, TaskFlow offers migration again.
+Choosing **Keep on this device** remembers the task-set fingerprint for that account. If local tasks later change, Kairotic Day offers migration again.
 
 ## Realtime synchronization
 

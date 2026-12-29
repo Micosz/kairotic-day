@@ -38,7 +38,7 @@ html[data-theme="dark"] { color-scheme: dark; }
 .notebook-brand-button { border-left: 1.5px solid var(--margin-rule); padding: .35rem 0 .35rem .8rem; }
 .taskflow-wordmark { color: var(--ink); font-size: 1.6rem; font-weight: 700; letter-spacing: -.055em; }
 .taskflow-wordmark > span + span { color: var(--olive); }
-.editorial-topbar__nav { gap: .15rem; }
+.editorial-topbar__nav { flex-shrink: 0; gap: .15rem; }
 .editorial-nav-link, .mobile-calendar-tab {
   min-height: 38px; border-radius: 5px; padding: .38rem .65rem; color: var(--quiet-ink); font-size: .83rem; font-weight: 550;
 }

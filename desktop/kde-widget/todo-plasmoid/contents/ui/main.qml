@@ -76,7 +76,7 @@ PlasmoidItem {
             anchors.fill: parent; anchors.margins: 16; spacing: 12
             RowLayout {
                 Layout.fillWidth: true
-                PC.Label { text: "TaskFlow Todo"; color: design.text; font.pixelSize: 18; font.weight: Font.DemiBold; Layout.fillWidth: true }
+                PC.Label { text: "Kairotic Day Todo"; color: design.text; font.pixelSize: 18; font.weight: Font.DemiBold; Layout.fillWidth: true }
                 WidgetButton { theme: design; compact: true; text: root.thai ? "EN" : "TH"; onClicked: Plasmoid.configuration.thai = !root.thai }
                 WidgetButton { theme: design; compact: true; icon.name: "view-refresh"; enabled: !root.busy; Accessible.name: root.tr("รีเฟรช", "Refresh"); onClicked: root.request("POST", "/todos/refresh", {}) }
             }
@@ -86,7 +86,7 @@ PlasmoidItem {
             ColumnLayout {
                 visible: root.loaded && !root.workspace.signedIn
                 Layout.fillWidth: true; spacing: 8
-                PC.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: root.tr("เข้าสู่บัญชี TaskFlow เพื่อดู Todo", "Sign in to see your TaskFlow Todo."); color: design.text }
+                PC.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: root.tr("เข้าสู่บัญชี Kairotic Day เพื่อดู Todo", "Sign in to see your Kairotic Day Todo."); color: design.text }
                 PC.Label { text: root.tr("อีเมล", "Email"); color: design.muted }
                 WidgetField { id: email; theme: design; Layout.fillWidth: true; Accessible.name: root.tr("อีเมล", "Email") }
                 PC.Label { text: root.tr("รหัสผ่าน", "Password"); color: design.muted }
