@@ -22,15 +22,17 @@ interface NewsStoryProps {
 
 /** The source's own preview picture, or a drawn stand-in when it has none or refuses to load. */
 function NewsPicture({ item, src, credit }: { item: NewsItem; src: string; credit?: string }) {
+  const [loaded, setLoaded] = useState(false);
   const [failedImage, setFailedImage] = useState<string | null>(null);
   const Icon = categoryIcons[item.category];
   const image = src !== failedImage ? src : null;
   const picture = (
     <div className="news-picture" data-category={item.category}>
       {image
+        // Unseen until it has loaded, because Chrome draws a broken picture while it retries a failed preload.
         // Shrunk by the news route already, so pictures never spend the site's own image quota.
         // eslint-disable-next-line @next/next/no-img-element
-        ? <img src={image} alt="" loading={credit ? "eager" : "lazy"} fetchPriority={credit ? "high" : undefined} decoding="async" referrerPolicy="no-referrer" onError={() => setFailedImage(image)} />
+        ? <img src={image} alt="" style={{ opacity: loaded ? 1 : 0 }} onLoad={() => setLoaded(true)} loading={credit ? "eager" : "lazy"} fetchPriority={credit ? "high" : undefined} decoding="async" referrerPolicy="no-referrer" onError={() => setFailedImage(image)} />
         : <Icon aria-hidden="true" strokeWidth={1.4} />}
     </div>
   );

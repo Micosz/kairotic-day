@@ -113,8 +113,10 @@ test("the words show before the pictures, and a letter's first pictures come ear
   await expect(page.getByRole("heading", { name: "เปิดรับ Hackathon" })).toBeVisible();
   await expect.poll(() => new Set(asked).size).toBe(4);
   const before = await page.locator(".news-lead").boundingBox();
+  await expect(page.locator(".news-lead img")).toHaveCSS("opacity", "0");
   release();
   await expect.poll(() => page.locator(".news-lead img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1200);
+  await expect(page.locator(".news-lead img")).toHaveCSS("opacity", "1");
   expect(await page.locator(".news-lead").boundingBox()).toEqual(before);
 });
 
