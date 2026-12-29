@@ -2,7 +2,7 @@
 
 ## System and Scope
 
-TaskFlow is a personal task planner with browser guest storage, authenticated
+Kairotic Day is a personal task planner with browser guest storage, authenticated
 Supabase storage and synchronization, and Python desktop companions for KDE,
 Linux and Windows. This policy covers application source, database migrations,
 desktop clients and installers, and release automation in this repository.

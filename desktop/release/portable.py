@@ -100,7 +100,7 @@ def uninstall_windows():
             winreg.DeleteValue(key, "TaskFlowWidget")
         except FileNotFoundError:
             pass
-    messagebox.showinfo("TaskFlow", "Startup disabled. Close TaskFlow, then delete %LOCALAPPDATA%\\TaskFlowWidget to remove the app. Cloud data is retained.")
+    messagebox.showinfo("Kairotic Day", "Startup disabled. Close Kairotic Day, then delete %LOCALAPPDATA%\\TaskFlowWidget to remove the app. Cloud data is retained.")
 
 
 COURSE_INKS = ["#9676b6", "#76916f", "#6085ac", "#b87986", "#b97e61", "#ac8b4f", "#638d8e"]
@@ -135,7 +135,7 @@ def no_taskbar_button(win):
 
 
 def use_own_icon(root):
-    """TaskFlow's icon instead of Tk's feather wherever Windows still shows one, such as native title bars."""
+    """Kairotic Day's icon instead of Tk's feather wherever Windows still shows one, such as native title bars."""
     if sys.platform == "win32":
         try:
             from tray_windows import icon_file
@@ -448,8 +448,8 @@ class Pane:
         # Header: the web's wordmark with its red margin rule, and what this widget shows beneath it.
         rule = cv.create_line(SIDE + 1, 18, SIDE + 1, 58, fill=MARGIN, width=2, tags="frame")
         face = self.app.face(15, "bold", "Segoe UI")
-        task = surface.text(SIDE + 12, 14, "Task", face, INK, tags="frame")
-        flow = surface.text(SIDE + 12 + face.measure("Task"), 14, "Flow", face, OLIVE, tags="frame")
+        name = surface.text(SIDE + 12, 14, "Kairotic", face, INK, tags="frame")
+        day = surface.text(SIDE + 12 + face.measure("Kairotic "), 14, "Day", face, OLIVE, tags="frame")
         caption = self.text(surface, SIDE + 13, 14 + face.metrics("linespace"), self.tr(*self.subtitle), 9, QUIET, group="frame")
         if self.app.frameless and not self.app.locked:
             self.draggable()
@@ -470,7 +470,7 @@ class Pane:
             self.resize_grip(width, height)
         if first:
             self.motion.run(0.5, lambda t: cv.coords(rule, SIDE + 1, 18, SIDE + 1, 18 + 40 * t), delay=0.1)
-            surface.appear([task, flow], delay=0.12, dx=-8, dy=0)
+            surface.appear([name, day], delay=0.12, dx=-8, dy=0)
             surface.appear([caption], delay=0.22, dx=-8, dy=0)
             surface.appear(parts, delay=0.3, dy=12)
 
@@ -565,7 +565,7 @@ class Pane:
             if self.kind == "tasks":
                 self.draw_login(first)
             else:
-                self.message(self.main, self.size[0] / 2, self.size[1] * 0.42, self.tr("เข้าสู่ระบบใน widget TaskFlow ก่อน", "Sign in in the TaskFlow widget first."))
+                self.message(self.main, self.size[0] / 2, self.size[1] * 0.42, self.tr("เข้าสู่ระบบใน widget Kairotic Day ก่อน", "Sign in in the Kairotic Day widget first."))
             return
         if self.kind == "tasks":
             self.draw_heading(self.tr("งานที่ยังไม่เสร็จ", "Unfinished work"), len(self.app.tasks()), reason)
@@ -780,7 +780,7 @@ class Pane:
     def draw_login(self, first):
         app, surface, width = self.app, self.main, self.size[0]
         items = [self.text(surface, SIDE, 128, self.tr("เข้าสู่ระบบ", "Sign in"), 15, weight="bold"),
-                 self.text(surface, SIDE, 158, self.tr("ใช้บัญชีเดียวกับเว็บ TaskFlow", "Use your TaskFlow web account"), 9, QUIET)]
+                 self.text(surface, SIDE, 158, self.tr("ใช้บัญชีเดียวกับเว็บ Kairotic Day", "Use your Kairotic Day web account"), 9, QUIET)]
         items.append(self.text(surface, SIDE, 192, self.tr("อีเมล", "Email"), 9, QUIET))
         email = self.entry(surface, SIDE, 212, width - SIDE * 2, app.email_draft)
         items.append(self.text(surface, SIDE, 262, self.tr("รหัสผ่าน", "Password"), 9, QUIET))
@@ -1201,7 +1201,7 @@ class Widgets:
             from tray_windows import TrayIcon
         except Exception:
             return None
-        tray = TrayIcon("TaskFlow", self.tray_items, lambda: self.commands.put(self.toggle_visible))
+        tray = TrayIcon("Kairotic Day", self.tray_items, lambda: self.commands.put(self.toggle_visible))
         return tray if tray.start() else None
 
     def tray_items(self):
@@ -1209,12 +1209,12 @@ class Widgets:
         run = lambda action: (lambda: self.commands.put(action))
         return [
             (self.tr("แสดง widget", "Show widgets") if self.hidden else self.tr("ซ่อน widget", "Hide widgets"), run(self.toggle_visible)),
-            (self.tr("เปิดเว็บ TaskFlow", "Open TaskFlow web"), run(lambda: webbrowser.open(WEB_URL))),
+            (self.tr("เปิดเว็บ Kairotic Day", "Open Kairotic Day web"), run(lambda: webbrowser.open(WEB_URL))),
             (self.tr("ธีมสว่าง", "Light theme") if self.dark else self.tr("ธีมมืด", "Dark theme"), run(self.toggle_theme)),
             (self.tr("ปลดล็อกตำแหน่ง", "Unlock layout") if self.locked else self.tr("ล็อกตำแหน่ง", "Lock layout"), run(self.toggle_lock)),
             (self.tr("ตั้งค่า", "Settings"), run(self.preferences)),
             None,
-            (self.tr("ออกจาก TaskFlow", "Quit TaskFlow"), run(self.close)),
+            (self.tr("ออกจาก Kairotic Day", "Quit Kairotic Day"), run(self.close)),
         ]
 
     def toggle_visible(self):
@@ -1246,9 +1246,9 @@ class Widgets:
     def build_windows(self):
         apply_theme(self.settings.get("theme", "light"))
         self.panes = [
-            Pane(self, "tasks", "TaskFlow", ("งานที่ต้องทำ", "To do"), "task_geometry", "360x520+60+80"),
-            Pane(self, "calendar", "TaskFlow Calendar", ("ปฏิทิน", "Calendar"), "calendar_geometry", "360x580+450+80"),
-            Pane(self, "todo", "TaskFlow Todo", ("Todo", "Todo"), "todo_geometry", "360x460+840+80"),
+            Pane(self, "tasks", "Kairotic Day", ("งานที่ต้องทำ", "To do"), "task_geometry", "360x520+60+80"),
+            Pane(self, "calendar", "Kairotic Day Calendar", ("ปฏิทิน", "Calendar"), "calendar_geometry", "360x580+450+80"),
+            Pane(self, "todo", "Kairotic Day Todo", ("Todo", "Todo"), "todo_geometry", "360x460+840+80"),
         ]
         for index, pane in enumerate(self.panes):
             pane.win.attributes("-alpha", 0.0 if self.motion.enabled else 1.0)
@@ -1320,7 +1320,7 @@ class Widgets:
         width, signed_in = 330, self.state["signedIn"]
         dialog = self.dialog = tk.Toplevel(self.root)
         dialog.withdraw()
-        dialog.title(self.tr("ตั้งค่า TaskFlow", "TaskFlow settings"))
+        dialog.title(self.tr("ตั้งค่า Kairotic Day", "Kairotic Day settings"))
         dialog.resizable(False, False)
         if self.frameless:
             no_taskbar_button(dialog)
@@ -1406,7 +1406,7 @@ class Widgets:
             except CloudError as exc:
                 self.results.put(str(exc))
             except Exception:
-                self.results.put("TaskFlow could not save or load data. Check your connection and retry.")
+                self.results.put("Kairotic Day could not save or load data. Check your connection and retry.")
             finally:
                 del action
 
@@ -1511,7 +1511,7 @@ def main():
         kernel32.CreateMutexW.restype = ctypes.c_void_p
         instance = kernel32.CreateMutexW(None, False, "Local\\TaskFlowWidget")
         if ctypes.get_last_error() == 183:  # ERROR_ALREADY_EXISTS
-            messagebox.showinfo("TaskFlow", "TaskFlow กำลังทำงานอยู่แล้ว ดูไอคอนที่ถาดขวาล่างของ taskbar\nTaskFlow is already running; look for its icon in the taskbar tray.")
+            messagebox.showinfo("Kairotic Day", "Kairotic Day กำลังทำงานอยู่แล้ว ดูไอคอนที่ถาดขวาล่างของ taskbar\nKairotic Day is already running; look for its icon in the taskbar tray.")
             return
     temporary = tempfile.TemporaryDirectory() if offline else None
     folder = Path(temporary.name) if temporary else data_dir()
@@ -1535,7 +1535,7 @@ def main():
             today = dt.date.today()
             workspace.session = {"user": {"email": "smoke@example.invalid"}}
             workspace.tasks = [
-                {"id": "smoke", "title": "TaskFlow calendar preview", "due_date": today.isoformat(), "due_time": "18:00:00", "category": "Demo", "description": "No live account or network"},
+                {"id": "smoke", "title": "Kairotic Day calendar preview", "due_date": today.isoformat(), "due_time": "18:00:00", "category": "Demo", "description": "No live account or network"},
                 {"id": "smoke-2", "title": "ส่งรายงาน CS361 บทที่ 3", "due_date": (today + dt.timedelta(days=3)).isoformat(), "due_time": "23:59:00", "category": "CS361", "description": ""},
                 {"id": "smoke-3", "title": "อ่านสไลด์ก่อนสอบ CS364", "due_date": (today + dt.timedelta(days=1)).isoformat(), "category": "CS364"},
             ]
@@ -1559,5 +1559,5 @@ if __name__ == "__main__":
     except Exception:
         if "--smoke-test" in sys.argv:
             raise
-        messagebox.showerror("TaskFlow", "TaskFlow could not start or install. Close existing widgets and try again. Check the release README for requirements.")
+        messagebox.showerror("Kairotic Day", "Kairotic Day could not start or install. Close existing widgets and try again. Check the release README for requirements.")
         raise

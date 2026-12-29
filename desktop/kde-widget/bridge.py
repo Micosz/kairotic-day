@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TaskFlow's loopback-only desktop companion (KDE and macOS). Python standard library only."""
+"""Kairotic Day's loopback-only desktop companion (KDE and macOS). Python standard library only."""
 import argparse
 import datetime as dt
 import hmac
@@ -274,7 +274,7 @@ class Workspace:
                 # Catch a just-missed deadline after waking, without flooding old overdue tasks.
                 if -300 <= remaining <= 3600 and key not in self.notified:
                     body = f'{html.escape(task["title"])}\n{html.escape(task["category"])} · {due:%d/%m %H:%M}'
-                    if notify("TaskFlow · ใกล้ถึงกำหนดส่ง", body):
+                    if notify("Kairotic Day · ใกล้ถึงกำหนดส่ง", body):
                         self.notified.add(key)
                         self.persist()
 
@@ -286,7 +286,7 @@ def send_notification(title, body):
                    "display notification (item 2 of argv) with title (item 1 of argv)",
                    "-e", "end run", title, html.unescape(body)]
     else:
-        command = ["notify-send", "--app-name=TaskFlow", "--icon=view-task",
+        command = ["notify-send", "--app-name=Kairotic Day", "--icon=view-task",
                    "--", title, body]
     try:
         return subprocess.run(command, timeout=5, check=False,

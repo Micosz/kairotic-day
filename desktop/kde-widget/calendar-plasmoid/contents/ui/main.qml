@@ -87,7 +87,7 @@ PlasmoidItem {
             anchors.fill: parent; anchors.margins: 16; spacing: 10
             RowLayout {
                 Layout.fillWidth: true
-                PC.Label { text: "TaskFlow Calendar"; color: design.text; font.pixelSize: 17; font.weight: Font.DemiBold; Layout.fillWidth: true }
+                PC.Label { text: "Kairotic Day Calendar"; color: design.text; font.pixelSize: 17; font.weight: Font.DemiBold; Layout.fillWidth: true }
                 WidgetButton { theme: design; compact: true; text: root.thai ? "EN" : "TH"; onClicked: Plasmoid.configuration.thai = !root.thai }
                 WidgetButton { theme: design; compact: true; icon.name: "view-refresh"; enabled: !root.busy; Accessible.name: root.tr("รีเฟรช", "Refresh"); onClicked: root.workspace.signedIn ? root.request("POST", "/refresh", {}) : root.request("GET", "/state") }
             }
@@ -96,7 +96,7 @@ PlasmoidItem {
             ColumnLayout {
                 visible: root.loaded && !root.workspace.signedIn
                 Layout.fillWidth: true; spacing: 8
-                PC.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: root.tr("เข้าสู่บัญชี TaskFlow เพื่อดูงานที่มีกำหนดส่ง", "Sign in to see your scheduled TaskFlow work."); color: design.text }
+                PC.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: root.tr("เข้าสู่บัญชี Kairotic Day เพื่อดูงานที่มีกำหนดส่ง", "Sign in to see your scheduled Kairotic Day work."); color: design.text }
                 PC.Label { text: root.tr("อีเมล", "Email"); color: design.muted }
                 WidgetField { id: email; theme: design; Layout.fillWidth: true; Accessible.name: root.tr("อีเมล", "Email") }
                 PC.Label { text: root.tr("รหัสผ่าน", "Password"); color: design.muted }

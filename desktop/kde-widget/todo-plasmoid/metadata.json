@@ -2,9 +2,9 @@
   "KPackageStructure": "Plasma/Applet",
   "KPlugin": {
     "Id": "com.github.micosz.taskflow.todo",
-    "Name": "TaskFlow Todo",
-    "Name[th]": "รายการ Todo TaskFlow",
-    "Description": "Undated reminders synced with TaskFlow",
+    "Name": "Kairotic Day Todo",
+    "Name[th]": "รายการ Todo Kairotic Day",
+    "Description": "Undated reminders synced with Kairotic Day",
     "Icon": "view-task",
     "Category": "Productivity",
     "Authors": [

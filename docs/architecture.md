@@ -17,8 +17,8 @@ src/
 The runtime flow is session-aware:
 
 ```text
-Signed out → TaskFlow UI → TaskRepository → LocalTaskRepository → localStorage
-Signed in  → TaskFlow UI → TaskRepository → SupabaseTaskRepository → PostgreSQL
+Signed out → Kairotic Day UI → TaskRepository → LocalTaskRepository → localStorage
+Signed in  → Kairotic Day UI → TaskRepository → SupabaseTaskRepository → PostgreSQL
                                                               ↕ private Realtime Broadcast
 
 Signed out → Course UI → CourseRepository → LocalCourseRepository → localStorage
