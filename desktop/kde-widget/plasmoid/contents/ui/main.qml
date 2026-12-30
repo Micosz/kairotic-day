@@ -80,7 +80,7 @@ PlasmoidItem {
     function openWeb() {
         var url = Plasmoid.configuration.webUrl || state.webUrl || "";
         if (/^https?:\/\//.test(url)) Qt.openUrlExternally(url);
-        else { settingsOpen = true; errorMessage = tr("ใส่ URL เว็บ TaskFlow ก่อนครับ", "Set your TaskFlow website URL first."); }
+        else { settingsOpen = true; errorMessage = tr("ใส่ URL เว็บ Kairotic Day ก่อนครับ", "Set your Kairotic Day website URL first."); }
     }
     function request(method, path, data) {
         if (busy) return;
@@ -140,7 +140,7 @@ PlasmoidItem {
             PC.Label { id: badge; anchors.centerIn: parent; text: root.todayCount; color: design.accentText; font.pixelSize: 10; font.bold: true }
         }
         MouseArea { id: panelMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.expanded = !root.expanded }
-        PC.ToolTip { visible: panelMouse.containsMouse; text: "TaskFlow · " + root.tr("วันนี้ ", "Today: ") + root.todayCount }
+        PC.ToolTip { visible: panelMouse.containsMouse; text: "Kairotic Day · " + root.tr("วันนี้ ", "Today: ") + root.todayCount }
     }
     fullRepresentation: Item {
         id: panel
@@ -168,8 +168,8 @@ PlasmoidItem {
                 Layout.fillWidth: true
                 Row {
                     spacing: 0
-                    PC.Label { text: "Task"; color: design.text; font.pixelSize: 18; font.weight: Font.DemiBold }
-                    PC.Label { text: "Flow"; color: design.accent; font.pixelSize: 18; font.weight: Font.DemiBold }
+                    PC.Label { text: "Kairotic"; color: design.text; font.pixelSize: 18; font.weight: Font.DemiBold }
+                    PC.Label { text: " Day"; color: design.accent; font.pixelSize: 18; font.weight: Font.DemiBold }
                 }
                 Item { Layout.fillWidth: true }
                 WidgetButton {
@@ -254,12 +254,12 @@ PlasmoidItem {
                             onToggled: Plasmoid.configuration.reduceMotion = checked
                             contentItem: PC.Label { text: motionToggle.text; color: design.text; leftPadding: 30; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter }
                         }
-                        PC.Label { text: root.tr("URL เว็บ TaskFlow", "TaskFlow website URL"); color: design.muted; font.pixelSize: 12 }
+                        PC.Label { text: root.tr("URL เว็บ Kairotic Day", "Kairotic Day website URL"); color: design.muted; font.pixelSize: 12 }
                         WidgetField {
                             id: webUrl; theme: design; Layout.fillWidth: true
                             text: Plasmoid.configuration.webUrl || root.state.webUrl || ""
                             placeholderText: "https://taskflow-ruddy-one.vercel.app/"
-                            Accessible.name: root.tr("URL เว็บ TaskFlow", "TaskFlow website URL")
+                            Accessible.name: root.tr("URL เว็บ Kairotic Day", "Kairotic Day website URL")
                         }
                         WidgetButton {
                             theme: design; primary: true; Layout.fillWidth: true
@@ -296,7 +296,7 @@ PlasmoidItem {
                         PC.Label { text: root.tr("งานของคุณ อยู่ตรงนี้", "Your tasks, right here"); color: design.text; font.pixelSize: 22; font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.Wrap }
                         PC.Label {
                             Layout.fillWidth: true; wrapMode: Text.Wrap; color: design.muted; font.pixelSize: 13
-                            text: root.tr("เข้าสู่บัญชีเดียวกับ TaskFlow เพื่อดูงานโดยไม่ต้องเปิดเว็บ", "Sign in to TaskFlow to keep deadlines on your desktop.")
+                            text: root.tr("เข้าสู่บัญชีเดียวกับ Kairotic Day เพื่อดูงานโดยไม่ต้องเปิดเว็บ", "Sign in to Kairotic Day to keep deadlines on your desktop.")
                         }
                         Item { implicitHeight: 6 }
                         PC.Label { text: root.tr("อีเมล", "Email"); color: design.text; font.pixelSize: 12 }
@@ -418,7 +418,7 @@ PlasmoidItem {
                                 font.pixelSize: 14; color: design.text; Layout.alignment: Qt.AlignHCenter
                             }
                             PC.Label {
-                                text: root.state.tasks.length === 0 ? root.tr("เพิ่มงานใหม่ได้ในเว็บ TaskFlow", "Add a task in TaskFlow when you're ready") : root.tr("ลองเลือกมุมมองทั้งหมด", "Try the All view")
+                                text: root.state.tasks.length === 0 ? root.tr("เพิ่มงานใหม่ได้ในเว็บ Kairotic Day", "Add a task in Kairotic Day when you're ready") : root.tr("ลองเลือกมุมมองทั้งหมด", "Try the All view")
                                 font.pixelSize: 12; color: design.muted; wrapMode: Text.Wrap; horizontalAlignment: Text.AlignHCenter; Layout.fillWidth: true
                             }
                         }

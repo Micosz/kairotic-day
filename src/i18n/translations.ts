@@ -69,8 +69,8 @@ const english = {
     emptyDay: "No events on this day.",
   },
   app: {
-    name: "TaskFlow",
-    shortName: "TaskFlow",
+    name: "Kairotic Day",
+    shortName: "Kairotic Day",
     eyebrow: "Personal productivity",
     tagline: "Make space for what matters.",
     productDescription:
@@ -281,7 +281,7 @@ const english = {
   },
   settings: {
     title: "Settings",
-    subtitle: "Shape TaskFlow around the way you work.",
+    subtitle: "Shape Kairotic Day around the way you work.",
     languageTitle: "Language",
     languageDescription: "Choose the language used throughout the interface.",
     dataTitle: "Local data",
@@ -312,7 +312,7 @@ const english = {
     signOut: "Sign out",
     signingOut: "Signing out…",
     signInTitle: "Welcome back",
-    signInSubtitle: "Sign in to synchronize your TaskFlow workspace.",
+    signInSubtitle: "Sign in to synchronize your Kairotic Day workspace.",
     signUpTitle: "Create your cloud workspace",
     signUpSubtitle: "Use email and password while keeping guest mode available.",
     emailLabel: "Email address",
@@ -323,7 +323,7 @@ const english = {
     submitSignIn: "Sign in securely",
     submitSignUp: "Create account",
     submitting: "Please wait…",
-    switchToSignUp: "New to TaskFlow? Create an account",
+    switchToSignUp: "New to Kairotic Day? Create an account",
     switchToSignIn: "Already have an account? Sign in",
     close: "Close account dialog",
     emailRequired: "Enter a valid email address.",
@@ -399,10 +399,10 @@ const english = {
     thaiShort: "TH",
   },
   pwa: {
-    installTitle: "Take TaskFlow with you",
+    installTitle: "Take Kairotic Day with you",
     installDescription: "Add it to your Home Screen for a focused, app-like experience.",
     iosInstruction: "In Safari, tap Share, then choose Add to Home Screen.",
-    standaloneReady: "TaskFlow is running as an installed app.",
+    standaloneReady: "Kairotic Day is running as an installed app.",
   },
   date: {
     today: "Today",
@@ -501,8 +501,8 @@ const thai: TranslationMessages = {
     emptyDay: "ไม่มีรายการในวันนี้",
   },
   app: {
-    name: "TaskFlow",
-    shortName: "TaskFlow",
+    name: "Kairotic Day",
+    shortName: "Kairotic Day",
     eyebrow: "พื้นที่จัดการงานส่วนตัว",
     tagline: "จัดพื้นที่ให้สิ่งสำคัญ",
     productDescription:
@@ -712,7 +712,7 @@ const thai: TranslationMessages = {
   },
   settings: {
     title: "การตั้งค่า",
-    subtitle: "ปรับ TaskFlow ให้เข้ากับวิธีทำงานของคุณ",
+    subtitle: "ปรับ Kairotic Day ให้เข้ากับวิธีทำงานของคุณ",
     languageTitle: "ภาษา",
     languageDescription: "เลือกภาษาที่ใช้ทั่วทั้งแอป",
     dataTitle: "ข้อมูลในเครื่อง",
@@ -743,7 +743,7 @@ const thai: TranslationMessages = {
     signOut: "ออกจากระบบ",
     signingOut: "กำลังออกจากระบบ…",
     signInTitle: "ยินดีต้อนรับกลับ",
-    signInSubtitle: "เข้าสู่ระบบเพื่อซิงก์พื้นที่ TaskFlow ของคุณ",
+    signInSubtitle: "เข้าสู่ระบบเพื่อซิงก์พื้นที่ Kairotic Day ของคุณ",
     signUpTitle: "สร้างพื้นที่ทำงานบนคลาวด์",
     signUpSubtitle: "ใช้อีเมลและรหัสผ่าน โดยยังใช้โหมดผู้เยี่ยมชมได้เสมอ",
     emailLabel: "อีเมล",
@@ -830,10 +830,10 @@ const thai: TranslationMessages = {
     thaiShort: "TH",
   },
   pwa: {
-    installTitle: "พา TaskFlow ไปกับคุณ",
+    installTitle: "พา Kairotic Day ไปกับคุณ",
     installDescription: "เพิ่มไปยังหน้าจอโฮมเพื่อใช้งานได้ลื่นไหลเหมือนแอป",
     iosInstruction: "ใน Safari แตะแชร์ แล้วเลือก เพิ่มไปยังหน้าจอโฮม",
-    standaloneReady: "TaskFlow กำลังทำงานในโหมดแอปที่ติดตั้งแล้ว",
+    standaloneReady: "Kairotic Day กำลังทำงานในโหมดแอปที่ติดตั้งแล้ว",
   },
   date: {
     today: "วันนี้",

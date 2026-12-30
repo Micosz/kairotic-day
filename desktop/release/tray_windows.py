@@ -1,7 +1,7 @@
 """Windows notification-area (tray) icon built on ctypes only, so the release needs no extra packages.
 
 The icon runs its own Win32 message loop on a background thread. Menu callbacks run on that thread,
-so callers must hand work to their UI thread (TaskFlow queues it for Tk) instead of touching widgets.
+so callers must hand work to their UI thread (Kairotic Day queues it for Tk) instead of touching widgets.
 """
 import ctypes
 from ctypes import wintypes
@@ -79,7 +79,7 @@ def _api():
 
 
 def icon_file():
-    """The bundled TaskFlow .ico, next to this file in source or inside the PyInstaller bundle."""
+    """The bundled Kairotic Day .ico, next to this file in source or inside the PyInstaller bundle."""
     base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
     return base / "taskflow.ico"
 
@@ -186,7 +186,7 @@ class TrayIcon:
             window_class = WNDCLASSW(lpfnWndProc=self._proc, hInstance=self.hinstance, lpszClassName=class_name)
             self.user32.RegisterClassW(ctypes.byref(window_class))
             # A hidden top-level window (not message-only) so it also receives the TaskbarCreated broadcast.
-            self.hwnd = self.user32.CreateWindowExW(0, class_name, "TaskFlow tray", 0, 0, 0, 0, 0,
+            self.hwnd = self.user32.CreateWindowExW(0, class_name, "Kairotic Day tray", 0, 0, 0, 0, 0,
                                                     None, None, self.hinstance, None)
             if not self.hwnd:
                 raise OSError("CreateWindowExW failed")

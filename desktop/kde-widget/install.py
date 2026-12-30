@@ -38,7 +38,7 @@ def systemd_quote(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--web-url", help="Deployed TaskFlow URL (or set it inside the widget)")
+    parser.add_argument("--web-url", help="Deployed Kairotic Day URL (or set it inside the widget)")
     parser.add_argument("--no-notifications", action="store_true")
     parser.add_argument("--uninstall", action="store_true", help="Remove widget/service; retain private account data")
     parser.add_argument("--purge", action="store_true", help="With --uninstall, also erase local session/cache/config")
@@ -66,7 +66,7 @@ def main():
             shutil.rmtree(config_path.parent, ignore_errors=True)
             shutil.rmtree(state_home / "taskflow-widget", ignore_errors=True)
         subprocess.run(["systemctl", "--user", "daemon-reload"], check=True)
-        print("Removed TaskFlow widget/service. Remove its desktop tile through KDE if still visible.")
+        print("Removed Kairotic Day widget/service. Remove its desktop tile through KDE if still visible.")
         return
     if args.purge:
         parser.error("--purge requires --uninstall")
@@ -117,7 +117,7 @@ def main():
         shutil.copy2(connection, destination / "contents/ui/connection.js")
         os.chmod(destination / "contents/ui/connection.js", 0o600)
     unit.parent.mkdir(parents=True, exist_ok=True)
-    unit.write_text("[Unit]\nDescription=TaskFlow desktop widget companion\n"
+    unit.write_text("[Unit]\nDescription=Kairotic Day desktop widget companion\n"
                     "After=graphical-session.target\nPartOf=graphical-session.target\n\n"
                     "[Service]\nType=simple\nExecStart=" + systemd_quote(sys.executable)
                     + " " + systemd_quote(app / "bridge.py") + " --config " + systemd_quote(config_path)
@@ -126,10 +126,10 @@ def main():
     subprocess.run(["systemctl", "--user", "daemon-reload"], check=True)
     subprocess.run(["systemctl", "--user", "enable", "taskflow-widget.service"], check=True)
     subprocess.run(["systemctl", "--user", "restart", "taskflow-widget.service"], check=True)
-    print("Installed TaskFlow. Right-click desktop/panel → Add Widgets → TaskFlow.")
-    print("Sign in inside the widget with your existing TaskFlow email/password.")
-    print("Calendar: Add Widgets → TaskFlow Calendar (same account/companion).")
-    print("Todo: Add Widgets → TaskFlow Todo (undated reminders).")
+    print("Installed Kairotic Day. Right-click desktop/panel → Add Widgets → Kairotic Day.")
+    print("Sign in inside the widget with your existing Kairotic Day email/password.")
+    print("Calendar: Add Widgets → Kairotic Day Calendar (same account/companion).")
+    print("Todo: Add Widgets → Kairotic Day Todo (undated reminders).")
     print("Preview: plasmawindowed " + PLUGIN)
 
 
