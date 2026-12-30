@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://taskflow-ruddy-one.vercel.app/"><img src="docs/readme/today.webp" alt="TaskFlow's Today page: paper letters circle the sun above a paper-cut Bangkok skyline" width="100%"></a>
+  <a href="https://taskflow-ruddy-one.vercel.app/"><img src="docs/readme/today.webp" alt="Kairotic Day's Today page: paper letters circle the sun above a paper-cut Bangkok skyline" width="100%"></a>
 </p>
 
-# TaskFlow
+# Kairotic Day
 
 A student planner in Thai and English that opens like the morning post: today's news and the work due this week on one page, then a calendar, courses and projects behind it. Use it as a guest, or sign in to keep the web and your desktop widgets in sync.
 
-**[Open TaskFlow](https://taskflow-ruddy-one.vercel.app/)** · [Get the desktop widgets](https://github.com/Micosz/taskflow/releases/latest) · [Run it locally](#run-it-locally)
+**[Open Kairotic Day](https://taskflow-ruddy-one.vercel.app/)** · [Get the desktop widgets](https://github.com/Micosz/taskflow/releases/latest) · [Run it locally](#run-it-locally)
 
 ## What is inside
 
@@ -40,7 +40,7 @@ Tasks, Calendar and Todo on your desktop, synced with your account. The calendar
 | macOS with [Übersicht](https://tracesof.net/uebersicht/) | `…-macOS.zip` | Extract, then open `Install.command` |
 | Linux with Python 3.10+ | `…-Linux.tar.gz` | Extract, then run `./install.sh` |
 
-The picture shows the Windows and portable Linux look. KDE Plasma 6 gets native frosted widgets, and KDE and macOS also send deadline reminders. The Windows app is unsigned, so check it against `SHA256SUMS`. Details, updates and removal are in the [desktop guide](desktop/release/RELEASE-README.md).
+The picture shows the Windows and portable Linux look in the current source. Version 1.2.2 and the macOS widgets still carry the app's earlier name, TaskFlow. KDE Plasma 6 gets native frosted widgets, and KDE and macOS also send deadline reminders. The Windows app is unsigned, so check it against `SHA256SUMS`. Details, updates and removal are in the [desktop guide](desktop/release/RELEASE-README.md).
 
 On a phone, open the site and add it to the home screen. On iPhone: Safari → Share → Add to Home Screen.
 
@@ -89,6 +89,8 @@ npm run test:browser
 ```
 
 ## How it is built
+
+Kairotic Day was first called TaskFlow. The repository, web address, storage keys and install folders keep that name so saved data and installed widgets go on working.
 
 Next.js App Router, React, TypeScript, Tailwind CSS and Motion, with Supabase for accounts, storage and live sync. The flying letters are hand-written WebGL2, and the desktop clients are Python.
 
