@@ -23,6 +23,8 @@ class InstallTest(unittest.TestCase):
             text = (target / "lib/paths.js").read_text()
             self.assertIn(json.dumps('/Users/a b/Library/x "y"/taskflow_ctl.py'), text)
             self.assertTrue((target / "tasks.jsx").exists())
+            self.assertTrue((target / "lib/scene.jsx").exists())
+            self.assertTrue((target / "lib/fonts.js").exists())
 
 
 if __name__ == "__main__":

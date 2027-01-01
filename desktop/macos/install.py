@@ -63,9 +63,26 @@ def public_config(previous):
 
 def find_uebersicht():
     for base in (Path("/Applications"), Path.home() / "Applications"):
-        if (base / "Übersicht.app").exists():
-            return True
-    return False
+        app = base / "Übersicht.app"
+        if app.exists():
+            return app
+    return None
+
+
+def ensure_uebersicht_login_item(app_path):
+    """Register Übersicht in macOS Login Items if missing so widgets start after reboot."""
+    script = (
+        'on run argv\n'
+        '  set appPath to item 1 of argv\n'
+        '  tell application "System Events"\n'
+        '    if not (exists login item "Übersicht") then\n'
+        '      make login item at end with properties {path:appPath, hidden:false}\n'
+        '    end if\n'
+        '  end tell\n'
+        'end run'
+    )
+    subprocess.run(["osascript", "-e", script, str(app_path)],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
 
 
 def write_widget(target, python, ctl):
@@ -102,7 +119,8 @@ def main():
         return uninstall(args.widgets_dir, args.purge)
     if args.purge:
         parser.error("--purge requires --uninstall")
-    if not find_uebersicht():
+    uebersicht_app = find_uebersicht()
+    if not uebersicht_app:
         raise SystemExit("Install Übersicht first: https://tracesof.net/uebersicht/ "
                          "(or: brew install --cask ubersicht), open it once, then run this again.")
 
@@ -127,6 +145,9 @@ def main():
     args.widgets_dir.mkdir(parents=True, exist_ok=True)
     write_widget(args.widgets_dir / "taskflow.widget", python, app / "taskflow_ctl.py")
     launch_agent.install(app / "bridge.py", CONFIG, python)
+    ensure_uebersicht_login_item(uebersicht_app)
+    subprocess.run(["open", "-g", "-a", str(uebersicht_app)],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
     subprocess.run(["osascript", "-e", 'tell application id "tracesOf.Uebersicht" to refresh'],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
     print("Installed. The TaskFlow widgets are on your desktop: click “เข้าสู่ระบบ / Sign in” on one of them.")

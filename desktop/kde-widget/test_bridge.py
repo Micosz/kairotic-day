@@ -207,6 +207,38 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(len(self.workspace.sync()["tasks"]), 501)
         self.assertIn("offset=500", calls[-1])
 
+    def test_snapshot_does_not_block_during_slow_sync(self):
+        cached = dict(TASK, title="Cached before reboot")
+        fresh = dict(TASK, title="Fresh after Wi-Fi")
+        self.workspace.tasks = [cached]
+        entered = threading.Event()
+        release = threading.Event()
+
+        def slow_cloud(method, path, body=None, authenticated=True):
+            if path == "/auth/v1/user":
+                entered.set()
+                release.wait(timeout=5)
+                return {"id": "owner"}
+            return [fresh]
+
+        self.workspace.cloud = slow_cloud
+        worker = threading.Thread(target=self.workspace.sync)
+        worker.start()
+        self.assertTrue(entered.wait(timeout=2), "sync did not start cloud call")
+
+        result = {}
+        reader = threading.Thread(target=lambda: result.update(self.workspace.snapshot()))
+        reader.start()
+        reader.join(timeout=0.3)
+        try:
+            self.assertFalse(reader.is_alive(), "snapshot() blocked while sync() waited on network")
+            self.assertEqual(result["tasks"], [cached])
+            self.assertTrue(result["signedIn"])
+        finally:
+            release.set()
+            worker.join(timeout=5)
+        self.assertEqual(self.workspace.snapshot()["tasks"], [fresh])
+
 
 if __name__ == "__main__":
     unittest.main()

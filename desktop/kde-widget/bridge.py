@@ -50,6 +50,7 @@ class Workspace:
         self.config = config
         self.path = state_dir / "session.json"
         self.lock = threading.RLock()
+        self._view_lock = threading.Lock()
         self.session = None
         self.tasks = []
         self.todos = []
@@ -98,23 +99,25 @@ class Workspace:
             raise CloudError("เชื่อมต่อไม่ได้ กำลังแสดงข้อมูลที่เก็บไว้ล่าสุด") from None
 
     def clear(self):
-        self.session = None
-        self.tasks = []
-        self.todos = []
-        self.todo_online = False
-        self.last_todo_sync = None
-        self.notified.clear()
-        self.last_sync = None
-        self.online = False
+        with self._view_lock:
+            self.session = None
+            self.tasks = []
+            self.todos = []
+            self.todo_online = False
+            self.last_todo_sync = None
+            self.notified.clear()
+            self.last_sync = None
+            self.online = False
         self.persist()
 
     def accept_session(self, data):
-        self.session = {
-            "access_token": data["access_token"],
-            "refresh_token": data["refresh_token"],
-            "expires_at": time.time() + data["expires_in"],
-            "user": {"id": data["user"]["id"], "email": data["user"].get("email", "")},
-        }
+        with self._view_lock:
+            self.session = {
+                "access_token": data["access_token"],
+                "refresh_token": data["refresh_token"],
+                "expires_at": time.time() + data["expires_in"],
+                "user": {"id": data["user"]["id"], "email": data["user"].get("email", "")},
+            }
         self.persist()  # Save rotated refresh tokens before the next network operation.
 
     def ensure_session(self):
@@ -164,14 +167,16 @@ class Workspace:
                     if len(page) < 500:
                         break
                     offset += len(page)
-                self.tasks = tasks
-                self.last_sync = dt.datetime.now().isoformat(timespec="seconds")
-                self.online = True
+                with self._view_lock:
+                    self.tasks = tasks
+                    self.last_sync = dt.datetime.now().isoformat(timespec="seconds")
+                    self.online = True
                 active_keys = {reminder_key(user["id"], task) for task in tasks}
                 self.notified.intersection_update(active_keys)
                 self.persist()
             except CloudError as error:
-                self.online = False
+                with self._view_lock:
+                    self.online = False
                 if error.status in (401, 403):
                     self.clear()
                 raise
@@ -187,7 +192,8 @@ class Workspace:
             if not rows:
                 raise CloudError("ไม่พบงานนี้ กรุณารีเฟรช", 404)
             # Keep the successful mutation even if the follow-up fetch is offline.
-            self.tasks = [task for task in self.tasks if task["id"] != task_id]
+            with self._view_lock:
+                self.tasks = [task for task in self.tasks if task["id"] != task_id]
             self.persist()
             try:
                 return self.sync()
@@ -215,12 +221,14 @@ class Workspace:
                     if len(page) < 500:
                         break
                     offset += len(page)
-                self.todos = todos
-                self.todo_online = True
-                self.last_todo_sync = dt.datetime.now().isoformat(timespec="seconds")
+                with self._view_lock:
+                    self.todos = todos
+                    self.todo_online = True
+                    self.last_todo_sync = dt.datetime.now().isoformat(timespec="seconds")
                 self.persist()
             except CloudError as error:
-                self.todo_online = False
+                with self._view_lock:
+                    self.todo_online = False
                 if error.status in (401, 403):
                     self.clear()
                 raise
@@ -243,7 +251,8 @@ class Workspace:
             if not rows:
                 raise CloudError("ไม่พบรายการ กรุณารีเฟรช", 404)
             row = rows[0]
-            self.todos = [row] + [item for item in self.todos if item["id"] != row["id"]]
+            with self._view_lock:
+                self.todos = [row] + [item for item in self.todos if item["id"] != row["id"]]
             self.persist()  # Keep successful writes even when the following refresh fails.
             try:
                 return self.sync_todos()
@@ -251,11 +260,12 @@ class Workspace:
                 return self.snapshot()
 
     def snapshot(self):
-        with self.lock:
+        # Read-only view lock avoids blocking /state behind slow boot-time network syncs.
+        with self._view_lock:
             return {"signedIn": bool(self.session),
                     "email": self.session["user"]["email"] if self.session else "",
-                    "tasks": self.tasks, "online": self.online,
-                    "todos": self.todos, "todoOnline": self.todo_online, "lastTodoSync": self.last_todo_sync,
+                    "tasks": list(self.tasks), "online": self.online,
+                    "todos": list(self.todos), "todoOnline": self.todo_online, "lastTodoSync": self.last_todo_sync,
                     "lastSync": self.last_sync, "webUrl": self.config.get("web_url", "")}
 
     def reminders(self, now=None, notify=None):
