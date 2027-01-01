@@ -250,7 +250,7 @@ html[data-theme="dark"] { color-scheme: dark; }
 [data-theme="paper"] .glass-panel :is([role="alert"],[id$="-error"]), [data-theme="paper"] .todo-page [role="alert"] { color: #973c30; }
 [data-theme="paper"] .project-page, [data-theme="paper"] .project-page__title h1 { color: var(--ink); }
 [data-theme="paper"] .project-page :is(.project-page__title,.project-button,.project-workspace__footer button,.project-task-index summary) { color: var(--olive); }
-[data-theme="paper"] .project-page :is(.project-create,.project-button,.project-graph__tools button) { border-color: var(--edge); color: var(--ink); background: var(--sheet); }
+[data-theme="paper"] .project-page :is(.project-create,.project-button,.project-graph__tools button,select,input) { border-color: var(--edge); color: var(--ink); background: var(--sheet); }
 [data-theme="paper"] .project-page :is(.project-page__empty p,.project-workspace__graph header p,.project-workspace__graph header > span,.project-workspace__empty,.project-workspace__footer,.project-create p,.project-graph__hint) { color: var(--quiet-ink); }
 [data-theme="paper"] .project-graph__link { stroke: #83977b; }
 [data-theme="paper"] .project-graph__node { fill: var(--olive); }

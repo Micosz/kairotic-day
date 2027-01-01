@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start the TaskFlow companion at login on macOS (current user only, no sudo)."""
+"""Start the Kairotic Day companion at login on macOS (current user only, no sudo)."""
 import argparse
 import os
 from pathlib import Path
@@ -35,7 +35,7 @@ def uninstall():
 
 def install(bridge, config, python=sys.executable):
     if not config.exists():
-        raise SystemExit(f"Missing {config}; run the TaskFlow installer first.")
+        raise SystemExit(f"Missing {config}; run the Kairotic Day installer first.")
     uninstall()  # Replace an older agent cleanly.
     PLIST.parent.mkdir(parents=True, exist_ok=True)
     PLIST.write_bytes(plist_bytes(Path(python).resolve(), Path(bridge).resolve(), Path(config).resolve()))
