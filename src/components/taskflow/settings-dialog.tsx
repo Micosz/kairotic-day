@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { TaskStorageMode } from "@/data";
 import { formatNumber, type Locale, type TranslationMessages } from "@/i18n";
+import { ProtheonConnectSection } from "./protheon-connect-section";
 import { useDialogA11y } from "./use-dialog-a11y";
 
 interface SettingsDialogProps {
@@ -157,6 +158,8 @@ export function SettingsDialog({
                 </div>
               </section>
 
+              <ProtheonConnectSection locale={locale} signedIn={storageMode === "cloud"} />
+
               <section className="rounded-2xl border border-white/[0.075] bg-black/10 p-4 sm:p-5">
                 <div className="flex gap-3">
                   <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-400/12 text-violet-200">
@@ -181,6 +184,8 @@ export function SettingsDialog({
                   </div>
                 </div>
               </section>
+
+              <ProtheonConnectSection locale={locale} signedIn={storageMode === "cloud"} />
 
               <section className="rounded-2xl border border-white/[0.075] bg-black/10 p-4 sm:p-5">
                 <div className="flex gap-3">
