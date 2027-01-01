@@ -28,8 +28,7 @@ export function useNews(todayKey: string) {
     readJson("/api/news", controller.signal)
       .then((value) => {
         const latest = parseLatestNews(value);
-        // Words without pictures never replace a morning that is already on screen.
-        if (latest && (!cache[latest.date] || !latest.picturesPending)) {
+        if (latest) {
           cache = { ...cache, [latest.date]: latest };
           setBriefs(cache);
         }
@@ -60,7 +59,7 @@ export function useNews(todayKey: string) {
     for (const entry of wanted.split(",")) {
       const [date, count] = entry.split(":");
       // The list can be a minute ahead of the stories, so a short answer is asked for again next time.
-      if (cache[date] && !cache[date].picturesPending && cache[date].items.length + 1 >= Number(count)) continue;
+      if (cache[date] && cache[date].items.length + 1 >= Number(count)) continue;
       readJson(`/api/news/${date}`, controller.signal)
         .then((value) => {
           const brief = parseNewsBrief(value);
@@ -82,12 +81,7 @@ export function useNews(todayKey: string) {
   const loadOlder = useCallback(() => setDepth((value) => value + 1), []);
 
   // A morning keeps its old stories on screen while a longer version of it is on the way.
-  const mornings = shown.flatMap((day) => {
-    const brief = briefs[day.date];
-    if (!brief) return [];
-    // When the pictures cannot be fetched, the drawings take their place.
-    return brief.picturesPending && failed.includes(day.date) ? { ...brief, picturesPending: false } : brief;
-  });
+  const mornings = shown.flatMap((day) => briefs[day.date] ?? []);
   const missing = shown.filter((day) => !briefs[day.date]);
   const reading: "ready" | "error" | "loading" = missing.length === 0 ? "ready" : missing.some((day) => failed.includes(day.date)) ? "error" : "loading";
 

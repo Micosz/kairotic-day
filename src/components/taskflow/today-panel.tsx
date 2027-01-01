@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { preload } from "react-dom";
 import { Check, Settings2 } from "lucide-react";
 import { formatDate, formatNumber, interpolate, type Locale, type TranslationMessages } from "@/i18n";
 import { courseTabLabel } from "@/features/courses/course-stationery";
+import { newsPictureUrl } from "@/features/news/news-format";
 import { linkedNewsUrls } from "@/features/news/news-task";
 import { useNews } from "@/features/news/use-news";
 import { sortTasks } from "@/features/tasks/task-selectors";
@@ -21,6 +23,8 @@ import { TodaySky } from "./today-sky";
 const SOON_DAYS = 7;
 const TASK_LIMIT = 6;
 const LOOK_BACK_DAYS = 3;
+/** About what shows in a letter before scrolling. */
+const EARLY_PICTURES = 3;
 
 interface TodayPanelProps {
   tasks: readonly Task[];
@@ -75,16 +79,23 @@ export function TodayPanel({
   const envelopes = useMemo(() => {
     const seen = new Set<string>();
     // The newest top story has its own place on the page. Older ones go into their envelope.
-    const mornings = news.mornings.map(({ date, lead, items, picturesPending }, index) => ({
-      date, picturesPending,
+    const mornings = news.mornings.map(({ date, lead, items }, index) => ({
+      date,
       items: (index === 0 ? items : [lead, ...items]).filter((item) => item.url !== news.mornings[0].lead.url && !seen.has(item.url) && seen.add(item.url)),
     }));
     return NEWS_CATEGORIES.flatMap((category) => {
-      const letters = mornings.map(({ date, items, picturesPending }) => ({ date, picturesPending, items: items.filter((item) => item.category === category) })).filter(({ items }) => items.length);
+      const letters = mornings.map(({ date, items }) => ({ date, items: items.filter((item) => item.category === category) })).filter(({ items }) => items.length);
       return letters.length ? { category, letters, name: copy[category], count: interpolate(copy.stories, { count: formatNumber(letters[0].items.length, locale) }), headline: letters[0].items[0].title } : [];
     });
   }, [copy, locale, news.mornings]);
   const letter = opened && envelopes.find((envelope) => envelope.category === opened.category);
+
+  // The first pictures of each letter are fetched while it is still in its envelope.
+  useEffect(() => {
+    for (const { letters: [{ date, items }] } of envelopes) {
+      for (const item of items.slice(0, EARLY_PICTURES)) preload(newsPictureUrl(date, item), { as: "image", fetchPriority: "low" });
+    }
+  }, [envelopes]);
 
   // A topic that is quiet this morning still gets an envelope, from the mornings just before.
   const { older, loadOlder } = news;
@@ -143,7 +154,7 @@ export function TodayPanel({
           </div>}
 
           {brief && <>
-            <NewsStory key={brief.lead.url} {...storyProps} lead item={brief.lead} picturePending={brief.picturesPending} converted={savedUrls.has(brief.lead.url)} />
+            <NewsStory key={brief.lead.url} {...storyProps} lead date={brief.date} item={brief.lead} converted={savedUrls.has(brief.lead.url)} />
             {envelopes.length > 0 && <div className="today-mail" role="group" aria-label={copy.filter}>
               {envelopes.map(({ category, name, count, headline }) => (
                 <NewsEnvelope key={category} {...{ category, name, count, headline }} label={interpolate(copy.openEnvelope, { topic: name, count, headline })}
@@ -185,10 +196,10 @@ export function TodayPanel({
 
       {opened && letter && <NewsLetter key={letter.category} category={letter.category} name={letter.name} count={letter.count} headline={letter.headline}
         origin={opened.origin} closeLabel={copy.closeLetter} onClosed={() => setOpened(null)}>
-        {letter.letters.map(({ date, items, picturesPending }) => (
+        {letter.letters.map(({ date, items }) => (
           <section key={date} className="letter__day">
             <h3><time dateTime={date}>{dayLabel(date)}</time> <span>{interpolate(copy.stories, { count: formatNumber(items.length, locale) })}</span></h3>
-            <ul>{items.map((item) => <li key={item.url}><NewsStory {...storyProps} item={item} picturePending={picturesPending} converted={savedUrls.has(item.url)} /></li>)}</ul>
+            <ul>{items.map((item) => <li key={item.url}><NewsStory {...storyProps} date={date} item={item} converted={savedUrls.has(item.url)} /></li>)}</ul>
           </section>
         ))}
         <NewsMore state={older} step={news.mornings.length} onMore={loadOlder} onRetry={news.retry} messages={messages} />

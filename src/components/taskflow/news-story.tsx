@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { interpolate, type Locale, type TranslationMessages } from "@/i18n";
+import { newsPictureUrl } from "@/features/news/news-format";
 import { formatCompactDate } from "@/lib/date";
 import type { NewsItem } from "@/types/news";
 import { categoryIcons } from "./news-envelope";
@@ -10,8 +11,8 @@ import { categoryIcons } from "./news-envelope";
 interface NewsStoryProps {
   item: NewsItem;
   lead?: boolean;
-  /** The picture is still being looked up, so its place stays empty. */
-  picturePending?: boolean;
+  /** The morning whose file holds the story. */
+  date: string;
   converted: boolean;
   todayKey: string;
   locale: Locale;
@@ -20,29 +21,31 @@ interface NewsStoryProps {
 }
 
 /** The source's own preview picture, or a drawn stand-in when it has none or refuses to load. */
-function NewsPicture({ item, pending, credit }: { item: NewsItem; pending: boolean; credit?: string }) {
+function NewsPicture({ item, src, credit }: { item: NewsItem; src: string; credit?: string }) {
+  const [loaded, setLoaded] = useState(false);
   const [failedImage, setFailedImage] = useState<string | null>(null);
   const Icon = categoryIcons[item.category];
-  const image = item.image !== failedImage ? item.image : null;
+  const image = src !== failedImage ? src : null;
   const picture = (
     <div className="news-picture" data-category={item.category}>
       {image
-        // Loaded straight from the source, so pictures never spend the site's own image quota.
+        // Unseen until it has loaded, because Chrome draws a broken picture while it retries a failed preload.
+        // Shrunk by the news route already, so pictures never spend the site's own image quota.
         // eslint-disable-next-line @next/next/no-img-element
-        ? <img src={image} alt="" loading={credit ? "eager" : "lazy"} fetchPriority={credit ? "high" : undefined} decoding="async" referrerPolicy="no-referrer" onError={() => setFailedImage(image)} />
-        : !pending && <Icon aria-hidden="true" strokeWidth={1.4} />}
+        ? <img src={image} alt="" style={{ opacity: loaded ? 1 : 0 }} onLoad={() => setLoaded(true)} loading={credit ? "eager" : "lazy"} fetchPriority={credit ? "high" : undefined} decoding="async" referrerPolicy="no-referrer" onError={() => setFailedImage(image)} />
+        : <Icon aria-hidden="true" strokeWidth={1.4} />}
     </div>
   );
-  return credit ? <figure>{picture}{(image || pending) && <figcaption>{credit}</figcaption>}</figure> : picture;
+  return credit ? <figure>{picture}{image && <figcaption>{credit}</figcaption>}</figure> : picture;
 }
 
-export function NewsStory({ item, lead = false, picturePending = false, converted, todayKey, locale, messages, onConvert }: NewsStoryProps) {
+export function NewsStory({ item, date, lead = false, converted, todayKey, locale, messages, onConvert }: NewsStoryProps) {
   const copy = messages.todayPage;
   const Title = lead ? "h2" : "h4";
   const deadline = item.task?.dueDate && item.task.dueDate >= todayKey ? item.task.dueDate : null;
   return (
     <article className={lead ? "news-lead" : "news-brief"}>
-      <NewsPicture item={item} pending={picturePending && !item.image} credit={lead ? interpolate(copy.imageCredit, { source: item.source }) : undefined} />
+      <NewsPicture item={item} src={newsPictureUrl(date, item, lead)} credit={lead ? interpolate(copy.imageCredit, { source: item.source }) : undefined} />
       <div className="news-story__text">
         <Title className="news-story__title">{item.title}</Title>
         {item.summary && <p className="news-story__summary">{item.summary}</p>}
