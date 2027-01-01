@@ -15,6 +15,29 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      calendar_read_tokens: {
+        Row: {
+          created_at: string;
+          id: string;
+          label: string;
+          last_used_at: string | null;
+          token_hash: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          label?: string;
+          last_used_at?: string | null;
+          token_hash: string;
+          user_id?: string;
+        };
+        Update: {
+          label?: string;
+          last_used_at?: string | null;
+        };
+        Relationships: [];
+      };
       todos: {
         Row: { id: string; user_id: string; title: string; completed: boolean; migration_key: string | null; created_at: string; updated_at: string };
         Insert: { id?: string; user_id?: string; title: string; completed?: boolean; migration_key?: string | null; created_at?: string; updated_at?: string };
@@ -102,7 +125,20 @@ export type Database = {
       [key: string]: never;
     };
     Functions: {
-      [key: string]: never;
+      read_calendar_by_token: {
+        Args: {
+          p_token: string;
+          p_start: string;
+          p_end: string;
+        };
+        Returns: {
+          due_date: string;
+          due_time: string | null;
+          title: string;
+          event_type: string;
+          completed: boolean;
+        }[];
+      };
     };
     Enums: {
       task_priority: "low" | "medium" | "high";
