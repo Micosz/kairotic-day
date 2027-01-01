@@ -2,8 +2,10 @@ const TH_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.�
 const TH_MONTHS_FULL = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
   "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
 const EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const EN_MONTHS_FULL = ["January", "February", "March", "April", "May", "June", "July",
-  "August", "September", "October", "November", "December"];
+const EN_MONTHS_FULL = ["January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"];
+const TH_DAYS_LONG = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
+const EN_DAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export const WEEKDAYS = { th: ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"], en: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] };
 
 // Same as toDateKey in src/lib: local calendar day.
@@ -28,14 +30,35 @@ export function shortDate(key, lang) {
   const d = fromKey(key);
   return lang === "th" ? `${d.getDate()} ${TH_MONTHS[d.getMonth()]}` : `${d.getDate()} ${EN_MONTHS[d.getMonth()]}`;
 }
-export function monthTitle(date, lang) {
+export function fullDayLabel(key, lang) {
+  const d = fromKey(key);
   return lang === "th"
-    ? `${TH_MONTHS_FULL[date.getMonth()]} ${date.getFullYear() + 543}`
-    : `${EN_MONTHS_FULL[date.getMonth()]} ${date.getFullYear()}`;
+    ? `วัน${TH_DAYS_LONG[d.getDay()]}ที่ ${d.getDate()} ${TH_MONTHS[d.getMonth()]}`
+    : `${EN_DAYS_SHORT[d.getDay()]}, ${d.getDate()} ${EN_MONTHS[d.getMonth()]}`;
+}
+export function monthParts(date, lang) {
+  return lang === "th"
+    ? { month: TH_MONTHS_FULL[date.getMonth()], year: String(date.getFullYear() + 543) }
+    : { month: EN_MONTHS_FULL[date.getMonth()], year: String(date.getFullYear()) };
+}
+export function monthTitle(date, lang) {
+  const { month, year } = monthParts(date, lang);
+  return `${month} ${year}`;
 }
 export const time24 = (task) => (task.due_time ? task.due_time.slice(0, 5) : "");
 
 export function countdown(ms, lang) {
+  const th = lang === "th";
+  if (ms <= 0) return th ? "เลยกำหนด" : "Overdue";
+  const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600),
+    m = Math.floor((s % 3600) / 60), sec = s % 60;
+  if (d > 0) return th ? `เหลือ ${d} วัน ${h} ชม.` : `${d}d ${h}h left`;
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${pad(h)}:${pad(m)}:${pad(sec)}`;
+}
+
+// Compact countdown for secondary rows so narrow widths stay clean.
+export function countdownCompact(ms, lang) {
   const th = lang === "th";
   if (ms <= 0) return th ? "เลยกำหนด" : "Overdue";
   const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600),
