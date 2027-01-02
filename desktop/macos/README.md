@@ -1,4 +1,4 @@
-# TaskFlow on macOS
+# Kairotic Day on macOS
 
 The Mac widgets (Übersicht, #22) use the same companion as KDE,
 `desktop/kde-widget/bridge.py`. On macOS it keeps its files in

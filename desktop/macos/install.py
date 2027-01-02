@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the TaskFlow Übersicht widgets and companion for the current Mac user (no sudo)."""
+"""Install the Kairotic Day Übersicht widgets and companion for the current Mac user (no sudo)."""
 import argparse
 import base64
 import json
@@ -101,13 +101,13 @@ def uninstall(widgets, purge):
     shutil.rmtree(APP_DIR / "app", ignore_errors=True)
     if purge:
         shutil.rmtree(APP_DIR, ignore_errors=True)
-    print("Removed the TaskFlow widgets and companion. Cloud tasks are untouched."
+    print("Removed the Kairotic Day widgets and companion. Cloud tasks are untouched."
           + ("" if purge else " Local sign-in and cache were kept (use --purge to erase them)."))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--web-url", help=f"Deployed TaskFlow URL (default {WEB_URL})")
+    parser.add_argument("--web-url", help=f"Deployed Kairotic Day URL (default {WEB_URL})")
     parser.add_argument("--widgets-dir", type=Path, default=WIDGETS, help="Übersicht widgets folder")
     parser.add_argument("--no-notifications", action="store_true")
     parser.add_argument("--uninstall", action="store_true")
@@ -150,7 +150,7 @@ def main():
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
     subprocess.run(["osascript", "-e", 'tell application id "tracesOf.Uebersicht" to refresh'],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
-    print("Installed. The TaskFlow widgets are on your desktop: click “เข้าสู่ระบบ / Sign in” on one of them.")
+    print("Installed. The Kairotic Day widgets are on your desktop: click “เข้าสู่ระบบ / Sign in” on one of them.")
 
 
 if __name__ == "__main__":

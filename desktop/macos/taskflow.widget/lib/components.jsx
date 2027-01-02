@@ -24,10 +24,10 @@ export const T = {
   th: {
     offline: "ออฟไลน์ แสดงข้อมูลล่าสุด",
     signIn: "เข้าสู่ระบบ",
-    signInHint: "เชื่อมต่อบัญชีเดียวกับเว็บ TaskFlow",
-    starting: "กำลังเริ่ม TaskFlow…",
+    signInHint: "เชื่อมต่อบัญชีเดียวกับเว็บ Kairotic Day",
+    starting: "กำลังเริ่ม Kairotic Day…",
     startingHint: "รอสักครู่ ข้อมูลจะขึ้นเอง",
-    missing: "ยังไม่ได้เปิด companion ของ TaskFlow",
+    missing: "ยังไม่ได้เปิด companion ของ Kairotic Day",
     missingHint: "รันตัวติดตั้งของ Mac อีกครั้ง",
     retry: "ลองอีกครั้ง",
     refresh: "รีเฟรช",
@@ -41,10 +41,10 @@ export const T = {
   en: {
     offline: "Offline, showing cached data",
     signIn: "Sign in",
-    signInHint: "Connect your TaskFlow web account",
-    starting: "Starting TaskFlow…",
+    signInHint: "Connect your Kairotic Day web account",
+    starting: "Starting Kairotic Day…",
     startingHint: "Your data will appear on its own",
-    missing: "TaskFlow companion is not running",
+    missing: "Kairotic Day companion is not running",
     missingHint: "Run the Mac installer again",
     retry: "Try again",
     refresh: "Refresh",
@@ -74,7 +74,7 @@ export function useLang() {
 }
 
 export function useNow(ms = 1000) {
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), ms);
     return () => clearInterval(id);
@@ -256,7 +256,7 @@ export function Frame({
 
       <footer className={footerBar}>
         <span className="foot-left">
-          {footerNote || <span className="brand">Task<em>Flow</em></span>}
+          {footerNote || <span className="brand">Kairotic <em>Day</em></span>}
         </span>
         <span className="aux">
           {signedIn && (

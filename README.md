@@ -40,7 +40,7 @@ Tasks, Calendar and Todo on your desktop, synced with your account. The calendar
 | macOS with [Übersicht](https://tracesof.net/uebersicht/) | `…-macOS.zip` | Extract, then open `Install.command` |
 | Linux with Python 3.10+ | `…-Linux.tar.gz` | Extract, then run `./install.sh` |
 
-The picture shows the Windows and portable Linux look in the current source. Version 1.2.2 and the macOS widgets still carry the app's earlier name, TaskFlow. KDE Plasma 6 gets native frosted widgets, and KDE and macOS also send deadline reminders. The Windows app is unsigned, so check it against `SHA256SUMS`. Details, updates and removal are in the [desktop guide](desktop/release/RELEASE-README.md).
+The picture shows the Windows and portable Linux look in the current source. KDE Plasma 6 gets native frosted widgets, and KDE and macOS also send deadline reminders. The Windows app is unsigned, so check it against `SHA256SUMS`. Details, updates and removal are in the [desktop guide](desktop/release/RELEASE-README.md).
 
 On a phone, open the site and add it to the home screen. On iPhone: Safari → Share → Add to Home Screen.
 

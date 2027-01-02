@@ -1,7 +1,7 @@
 import { css } from "uebersicht";
 
 // Apple Liquid Glass design tokens (macOS 26 / VisionOS translucent glass aesthetic).
-// High-clarity refractive glass over rich desktop wallpapers, keeping TaskFlow's course inks & semantic cues.
+// High-clarity refractive glass over rich desktop wallpapers, keeping Kairotic Day's course inks & semantic cues.
 const glass = {
   GLASS_BG_TOP: "rgba(255, 255, 255, 0.16)",
   GLASS_BG_MID: "rgba(255, 255, 255, 0.08)",

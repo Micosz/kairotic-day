@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Command-line bridge between the Übersicht widgets and the local TaskFlow companion.
+"""Command-line bridge between the Übersicht widgets and the local Kairotic Day companion.
 
 Übersicht widgets run in a WebView, whose fetch() sends an Origin header the companion
 rejects on purpose. Shell commands send none, so widgets call this script instead, and the
@@ -57,7 +57,7 @@ def call(config, method, path, body=None):
 
 def ask(prompt, hidden=False):
     script = ['on run argv',
-              'display dialog (item 1 of argv) default answer "" with title "TaskFlow"'
+              'display dialog (item 1 of argv) default answer "" with title "Kairotic Day"'
               + (' with hidden answer' if hidden else ''),
               'return text returned of result', 'end run']
     args = ["osascript"] + [part for line in script for part in ("-e", line)] + [prompt]
@@ -101,7 +101,7 @@ def run(argv):
             raise Failure("invalid-title")
         return call(config, "POST", "/todos/create", {"title": title})
     if command == "login":
-        email = ask("อีเมล TaskFlow / TaskFlow email").strip()
+        email = ask("อีเมล Kairotic Day / Kairotic Day email").strip()
         password = ask("รหัสผ่าน / Password", hidden=True)  # Never on argv: it would show in ps.
         if not email or not password:
             raise Failure("cancelled")
