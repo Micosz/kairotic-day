@@ -8,7 +8,7 @@ const { useState } = React;
 
 export const command = ctlCommand("state");
 export const refreshFrequency = 30000;
-export const className = `top: 462px; left: 36px;`;
+export const className = `top: 560px; left: 36px;`;
 export const initialState = { result: null };
 export const updateState = (event, previous) => {
   if (event.type === "UB/COMMAND_RAN") return { result: parse(event.output) };
